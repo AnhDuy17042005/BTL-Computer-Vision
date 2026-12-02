@@ -1,0 +1,189 @@
+{
+  "before": {
+    "ok": false,
+    "image_count": 116,
+    "label_count": 116,
+    "paired_stems": 115,
+    "missing_labels": [
+      "0042_01746_b"
+    ],
+    "missing_images": [
+      "0042_01141_b"
+    ],
+    "duplicate_image_stems": {},
+    "duplicate_label_stems": {},
+    "invalid_labels": {
+      "018.txt": "60B8010175"
+    },
+    "unreadable_images": [],
+    "dimensions": {
+      "472x303": 116
+    },
+    "unique_plates": 100,
+    "repeated_plates": {
+      "37M107918": [
+        "0007_05159_b",
+        "0012_04539_b"
+      ],
+      "54L24264": [
+        "0038_01762_b",
+        "0046_01762_b"
+      ],
+      "59C165331": [
+        "0000_06886_b",
+        "0006_05286_b",
+        "0006_06797_b",
+        "0046_06241_b"
+      ],
+      "59K190300": [
+        "0038_08198_b",
+        "0039_04131_b"
+      ],
+      "59U139619": [
+        "0006_06035_b",
+        "0042_05741_b"
+      ],
+      "63B957926": [
+        "0003_02063_b",
+        "0010_02063_b",
+        "0020_02063_b"
+      ],
+      "65F131532": [
+        "0043_01757_b",
+        "0051_01757_b"
+      ],
+      "67B181846": [
+        "0023_05798_b",
+        "0053_04375_b"
+      ],
+      "68H74213": [
+        "0041_00486_b",
+        "0041_05679_b"
+      ],
+      "72C112511": [
+        "0036_00507_b",
+        "0041_00507_b"
+      ],
+      "84G122593": [
+        "0039_05169_b",
+        "0054_06642_b"
+      ]
+    },
+    "scope": "Pairing, readability and syntax only; visual text verification is separate."
+  },
+  "corrections": [
+    {
+      "file": "data/labels/0000_02187_b.txt",
+      "before": "59E12150",
+      "after": "59E121500",
+      "observed_plate": "59-E1 / 215.00",
+      "reason": "Visual review of the source image"
+    },
+    {
+      "file": "data/labels/0014_02176_b.txt",
+      "before": "52D44702",
+      "after": "52U44702",
+      "observed_plate": "52-U4 / 4702",
+      "reason": "Visual review of the source image"
+    },
+    {
+      "file": "data/labels/0047_00966_b.txt",
+      "before": "54S16312",
+      "after": "54S16317",
+      "observed_plate": "54-S1 / 6317",
+      "reason": "Visual review of the source image"
+    },
+    {
+      "file": "data/labels/0049_04676_b.txt",
+      "before": "59P141828",
+      "after": "59P141818",
+      "observed_plate": "59-P1 / 418.18",
+      "reason": "Visual review of the source image"
+    },
+    {
+      "file": "data/labels/018.txt",
+      "before": "60B8010175",
+      "after": "60B801075",
+      "observed_plate": "60-B8 / 010.75",
+      "reason": "Visual review of the source image"
+    }
+  ],
+  "quarantined": [
+    {
+      "from": "data/images/0042_01746_b.jpg",
+      "to": "data/quarantine/images/0042_01746_b.jpg",
+      "reason": "No matching filename stem in the opposite directory; these two files are NOT a pair"
+    },
+    {
+      "from": "data/labels/0042_01141_b.txt",
+      "to": "data/quarantine/labels/0042_01141_b.txt",
+      "reason": "No matching filename stem in the opposite directory; these two files are NOT a pair"
+    }
+  ],
+  "after": {
+    "ok": true,
+    "image_count": 115,
+    "label_count": 115,
+    "paired_stems": 115,
+    "missing_labels": [],
+    "missing_images": [],
+    "duplicate_image_stems": {},
+    "duplicate_label_stems": {},
+    "invalid_labels": {},
+    "unreadable_images": [],
+    "dimensions": {
+      "472x303": 115
+    },
+    "unique_plates": 101,
+    "repeated_plates": {
+      "37M107918": [
+        "0007_05159_b",
+        "0012_04539_b"
+      ],
+      "54L24264": [
+        "0038_01762_b",
+        "0046_01762_b"
+      ],
+      "59C165331": [
+        "0000_06886_b",
+        "0006_05286_b",
+        "0006_06797_b",
+        "0046_06241_b"
+      ],
+      "59K190300": [
+        "0038_08198_b",
+        "0039_04131_b"
+      ],
+      "59U139619": [
+        "0006_06035_b",
+        "0042_05741_b"
+      ],
+      "63B957926": [
+        "0003_02063_b",
+        "0010_02063_b",
+        "0020_02063_b"
+      ],
+      "65F131532": [
+        "0043_01757_b",
+        "0051_01757_b"
+      ],
+      "67B181846": [
+        "0023_05798_b",
+        "0053_04375_b"
+      ],
+      "68H74213": [
+        "0041_00486_b",
+        "0041_05679_b"
+      ],
+      "72C112511": [
+        "0036_00507_b",
+        "0041_00507_b"
+      ],
+      "84G122593": [
+        "0039_05169_b",
+        "0054_06642_b"
+      ]
+    },
+    "scope": "Pairing, readability and syntax only; visual text verification is separate."
+  }
+}
