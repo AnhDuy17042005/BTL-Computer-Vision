@@ -1,0 +1,161 @@
+{
+  "note": "Exploratory comparisons on train/validation, not a model-selection guarantee.",
+  "source_sha256": {
+    "src/dataset.py": "98c707d0db1837f16557e274b148d8d0016daaca8da93736ff0fe139c4ec8dc8",
+    "src/split_dataset.py": "8906166c55cc06454221d68f78f1420d90400caffd53bba0eb528827cf5883e2",
+    "src/character_dataset.py": "6d3afe1de20cf51818cf53c465f6e659b3bb3cfcb80b74dca89d01d5c43aa77e",
+    "src/ocr.py": "40f745b75590b7e94fffcffd428f61b4372f073af9d32c62273f01f3ebdf01f1",
+    "src/svm.py": "7ae8ebab0ae8ad5c5a7cad42ee084600caf5c08fe6a0dbd29e202cb49f133c43",
+    "src/train.py": "b774da3176030e4824af0ceb063e03807df02a607972eb7b140b9519b3b9da5b",
+    "src/segment.py": "c93049ec729b6383b5a71b4f26430fc882bee2bfffd2a9affbe69733296c5d83",
+    "src/detect.py": "5b1c397c547d8f5e02f6b74510d60b7337769f2f1a8f73a26a2de57c410ed522",
+    "src/geometry.py": "db81bb41ecaf6ea7344c2b6f46c685b9cf1cecd749bb51a2b66fb36d845c0372",
+    "src/preprocessing.py": "ea09233993fe301fef2340ba190659c4cb18697d861365f4d033b8f815a05f9e"
+  },
+  "C_sweep": [
+    {
+      "c": 0.001,
+      "train": 0.1534090909090909,
+      "validation": 0.08571428571428572
+    },
+    {
+      "c": 0.01,
+      "train": 0.2784090909090909,
+      "validation": 0.2857142857142857
+    },
+    {
+      "c": 0.1,
+      "train": 0.8352272727272727,
+      "validation": 0.8857142857142857
+    },
+    {
+      "c": 1,
+      "train": 0.9602272727272727,
+      "validation": 0.9714285714285714
+    },
+    {
+      "c": 10,
+      "train": 1.0,
+      "validation": 0.9714285714285714
+    },
+    {
+      "c": 100,
+      "train": 1.0,
+      "validation": 0.9714285714285714
+    }
+  ],
+  "representations": [
+    {
+      "representation": "Pixel / 255",
+      "dimensions": 1536,
+      "train": 1.0,
+      "validation": 0.9714285714285714
+    },
+    {
+      "representation": "HOG",
+      "dimensions": 540,
+      "train": 0.9602272727272727,
+      "validation": 0.9714285714285714
+    }
+  ],
+  "HOG_configs": [
+    {
+      "name": "Thô",
+      "block": [
+        32,
+        32
+      ],
+      "stride": [
+        16,
+        16
+      ],
+      "cell": [
+        16,
+        16
+      ],
+      "dimensions": 72,
+      "train": 0.7272727272727273,
+      "validation": 0.7428571428571429
+    },
+    {
+      "name": "Hiện tại",
+      "block": [
+        16,
+        16
+      ],
+      "stride": [
+        8,
+        8
+      ],
+      "cell": [
+        8,
+        8
+      ],
+      "dimensions": 540,
+      "train": 0.9602272727272727,
+      "validation": 0.9714285714285714
+    },
+    {
+      "name": "Cell nhỏ",
+      "block": [
+        16,
+        16
+      ],
+      "stride": [
+        8,
+        8
+      ],
+      "cell": [
+        4,
+        4
+      ],
+      "dimensions": 2160,
+      "train": 0.9772727272727273,
+      "validation": 0.9714285714285714
+    }
+  ],
+  "perturbations": [
+    {
+      "name": "Gốc",
+      "predicted": "5",
+      "cosine": 1.0000001192092896
+    },
+    {
+      "name": "Dịch phải 2 px",
+      "predicted": "5",
+      "cosine": 0.9529683589935303
+    },
+    {
+      "name": "Dịch xuống 2 px",
+      "predicted": "5",
+      "cosine": 0.9395185112953186
+    },
+    {
+      "name": "Giảm sáng 50%",
+      "predicted": "5",
+      "cosine": 0.999999463558197
+    },
+    {
+      "name": "Dày nét 3×3",
+      "predicted": "5",
+      "cosine": 0.9723146557807922
+    },
+    {
+      "name": "Đảo trắng/đen",
+      "predicted": "5",
+      "cosine": 1.0000001192092896
+    }
+  ],
+  "PCA_view_only": {
+    "explained_variance_ratio": [
+      0.23130732774734497,
+      0.13154751062393188
+    ],
+    "fit_on": "train",
+    "used_in_OCR": false
+  },
+  "checks": {
+    "source_unchanged": true,
+    "original_model_unchanged": true
+  }
+}

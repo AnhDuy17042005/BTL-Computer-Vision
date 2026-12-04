@@ -1,0 +1,44 @@
+[
+  {
+    "sample_id": "0003_07398_b",
+    "shape": [
+      9,
+      540
+    ],
+    "dtype": "float32",
+    "all_finite": true
+  },
+  {
+    "sample_id": "040",
+    "shape": [
+      9,
+      540
+    ],
+    "dtype": "float32",
+    "all_finite": true
+  },
+  {
+    "case": "one_image",
+    "shape": [
+      1,
+      540
+    ],
+    "dtype": "float32"
+  },
+  {
+    "case": "all_18_images",
+    "shape": [
+      18,
+      540
+    ],
+    "dtype": "float32"
+  },
+  {
+    "case": "empty",
+    "shape": [
+      0,
+      540
+    ],
+    "dtype": "float32"
+  }
+]

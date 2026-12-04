@@ -1,0 +1,5 @@
+index,source,score,top,bottom,valid_layout
+1,bright_160,4.445906336470489,4,5,True
+2,bright_otsu,3.931242935058693,4,7,False
+3,edge,2.575099117971307,0,0,False
+4,edge,2.2864621539573076,2,1,False

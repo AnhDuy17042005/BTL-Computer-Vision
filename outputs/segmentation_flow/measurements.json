@@ -1,0 +1,4375 @@
+{
+  "scope": "Hai ảnh minh họa và các kiểm tra kỹ thuật; không phải benchmark segmentation/OCR",
+  "opencv_version": "5.0.0",
+  "numpy_version": "2.5.2",
+  "char_size_wh": [
+    32,
+    48
+  ],
+  "source_sha256": {
+    "src/segment.py": "c93049ec729b6383b5a71b4f26430fc882bee2bfffd2a9affbe69733296c5d83",
+    "src/detect.py": "5b1c397c547d8f5e02f6b74510d60b7337769f2f1a8f73a26a2de57c410ed522",
+    "src/geometry.py": "db81bb41ecaf6ea7344c2b6f46c685b9cf1cecd749bb51a2b66fb36d845c0372",
+    "src/preprocessing.py": "ea09233993fe301fef2340ba190659c4cb18697d861365f4d033b8f815a05f9e"
+  },
+  "gaussian_kernel_3x1": [
+    0.25,
+    0.5,
+    0.25
+  ],
+  "cases": [
+    {
+      "sample_id": "0003_07398_b",
+      "plate_shape_hwc": [
+        153,
+        200,
+        3
+      ],
+      "detector_bbox_original": [
+        206,
+        199,
+        75,
+        59
+      ],
+      "margin": 4,
+      "removed_foreground_pixels": 1053,
+      "line_regions": [
+        [
+          0,
+          75
+        ],
+        [
+          75,
+          153
+        ]
+      ],
+      "search_rows": [
+        53,
+        99
+      ],
+      "cut_row": 75,
+      "projection_at_cut": 8.0,
+      "smoothed_at_cut": 7.800000000000001,
+      "projection": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        30.0,
+        96.0,
+        110.0,
+        86.0,
+        50.0,
+        13.0,
+        11.0,
+        7.0,
+        11.0,
+        13.0,
+        29.0,
+        53.0,
+        64.0,
+        70.0,
+        73.0,
+        75.0,
+        76.0,
+        72.0,
+        52.0,
+        50.0,
+        47.0,
+        44.0,
+        44.0,
+        44.0,
+        45.0,
+        44.0,
+        44.0,
+        43.0,
+        43.0,
+        45.0,
+        53.0,
+        56.0,
+        57.0,
+        57.0,
+        54.0,
+        55.0,
+        57.0,
+        63.0,
+        63.0,
+        60.0,
+        57.0,
+        61.0,
+        58.0,
+        56.0,
+        50.0,
+        48.0,
+        39.0,
+        39.0,
+        38.0,
+        36.0,
+        36.0,
+        36.0,
+        36.0,
+        38.0,
+        41.0,
+        45.0,
+        48.0,
+        51.0,
+        53.0,
+        55.0,
+        58.0,
+        65.0,
+        61.0,
+        63.0,
+        56.0,
+        48.0,
+        41.0,
+        13.0,
+        11.0,
+        9.0,
+        7.0,
+        8.0,
+        6.0,
+        9.0,
+        12.0,
+        10.0,
+        12.0,
+        26.0,
+        71.0,
+        91.0,
+        93.0,
+        97.0,
+        102.0,
+        101.0,
+        90.0,
+        76.0,
+        68.0,
+        61.0,
+        55.0,
+        51.0,
+        48.0,
+        47.0,
+        46.0,
+        47.0,
+        48.0,
+        49.0,
+        51.0,
+        51.0,
+        51.0,
+        52.0,
+        53.0,
+        55.0,
+        57.0,
+        60.0,
+        59.0,
+        57.0,
+        57.0,
+        53.0,
+        48.0,
+        49.0,
+        45.0,
+        46.0,
+        49.0,
+        52.0,
+        53.0,
+        55.0,
+        56.0,
+        59.0,
+        61.0,
+        70.0,
+        72.0,
+        71.0,
+        71.0,
+        73.0,
+        68.0,
+        70.0,
+        76.0,
+        81.0,
+        81.0,
+        78.0,
+        66.0,
+        51.0,
+        36.0,
+        8.0,
+        9.0,
+        9.0,
+        10.0,
+        10.0,
+        23.0,
+        173.0,
+        181.0,
+        175.0,
+        168.0,
+        130.0,
+        33.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "smoothed_projection": [
+        0.0,
+        0.0,
+        6.0,
+        25.200000000000003,
+        47.2,
+        64.4,
+        74.4,
+        71.0,
+        54.00000000000001,
+        33.4,
+        18.4,
+        11.000000000000002,
+        14.200000000000001,
+        22.6,
+        34.0,
+        45.8,
+        57.800000000000004,
+        67.0,
+        71.60000000000001,
+        73.2,
+        69.60000000000001,
+        65.0,
+        59.4,
+        53.0,
+        47.39999999999999,
+        45.8,
+        44.800000000000004,
+        44.2,
+        44.2,
+        44.00000000000001,
+        43.800000000000004,
+        43.800000000000004,
+        45.6,
+        48.0,
+        50.800000000000004,
+        53.6,
+        55.400000000000006,
+        55.8,
+        56.0,
+        57.2,
+        58.400000000000006,
+        59.6,
+        60.0,
+        60.800000000000004,
+        59.800000000000004,
+        58.400000000000006,
+        56.400000000000006,
+        54.60000000000001,
+        50.2,
+        46.400000000000006,
+        42.800000000000004,
+        40.00000000000001,
+        37.6,
+        37.0,
+        36.4,
+        36.4,
+        37.400000000000006,
+        39.2,
+        41.6,
+        44.60000000000001,
+        47.60000000000001,
+        50.400000000000006,
+        53.00000000000001,
+        56.400000000000006,
+        58.400000000000006,
+        60.400000000000006,
+        60.60000000000001,
+        58.60000000000001,
+        53.80000000000001,
+        44.20000000000001,
+        33.80000000000001,
+        24.400000000000006,
+        16.2,
+        9.6,
+        8.2,
+        7.800000000000001,
+        8.4,
+        9.0,
+        9.8,
+        13.8,
+        26.200000000000003,
+        42.0,
+        58.6,
+        75.60000000000001,
+        90.80000000000001,
+        96.80000000000001,
+        96.60000000000001,
+        93.2,
+        87.4,
+        79.2,
+        70.0,
+        62.20000000000001,
+        56.60000000000001,
+        52.400000000000006,
+        49.400000000000006,
+        47.800000000000004,
+        47.2,
+        47.400000000000006,
+        48.2,
+        49.2,
+        50.00000000000001,
+        50.800000000000004,
+        51.6,
+        52.400000000000006,
+        53.6,
+        55.4,
+        56.8,
+        57.6,
+        58.0,
+        57.2,
+        54.800000000000004,
+        52.80000000000001,
+        50.400000000000006,
+        48.2,
+        47.400000000000006,
+        48.199999999999996,
+        49.00000000000001,
+        51.0,
+        53.00000000000001,
+        55.0,
+        56.80000000000001,
+        60.2,
+        63.6,
+        66.6,
+        69.0,
+        71.4,
+        71.0,
+        70.6,
+        71.60000000000001,
+        73.60000000000001,
+        75.2,
+        77.20000000000002,
+        76.39999999999999,
+        71.4,
+        62.400000000000006,
+        47.80000000000001,
+        34.0,
+        22.600000000000005,
+        14.400000000000002,
+        9.2,
+        12.2,
+        45.0,
+        79.4,
+        112.4,
+        144.0,
+        165.4,
+        137.4,
+        101.19999999999999,
+        66.2,
+        32.6,
+        6.6000000000000005,
+        0.0,
+        0.0
+      ],
+      "lines": [
+        {
+          "line_index": 0,
+          "region": [
+            0,
+            75
+          ],
+          "shape_hw": [
+            75,
+            200
+          ],
+          "foreground_components": 23,
+          "funnel": [
+            23,
+            6,
+            5,
+            5,
+            5,
+            4
+          ],
+          "components": [
+            {
+              "line": 0,
+              "component_id": 1,
+              "bbox_local": [
+                16,
+                4,
+                48,
+                5
+              ],
+              "bbox_plate": [
+                16,
+                4,
+                48,
+                5
+              ],
+              "area_pixels": 174,
+              "height_ratio": 0.06666666666666667,
+              "width_ratio": 0.24,
+              "aspect_hw": 0.10416666666666667,
+              "near_side": false,
+              "accepted": false,
+              "first_rejection": "Chiều cao",
+              "failed_conditions": [
+                "Chiều cao",
+                "Diện tích và h/w"
+              ],
+              "foreign_pixels_inside_bbox": 0
+            },
+            {
+              "line": 0,
+              "component_id": 2,
+              "bbox_local": [
+                68,
+                4,
+                7,
+                5
+              ],
+              "bbox_plate": [
+                68,
+                4,
+                7,
+                5
+              ],
+              "area_pixels": 28,
+              "height_ratio": 0.06666666666666667,
+              "width_ratio": 0.035,
+              "aspect_hw": 0.7142857142857143,
+              "near_side": false,
+              "accepted": false,
+              "first_rejection": "Chiều cao",
+              "failed_conditions": [
+                "Chiều cao",
+                "Diện tích và h/w"
+              ],
+              "foreign_pixels_inside_bbox": 0
+            },
+            {
+              "line": 0,
+              "component_id": 3,
+              "bbox_local": [
+                140,
+                5,
+                55,
+                6
+              ],
+              "bbox_plate": [
+                140,
+                5,
+                55,
+                6
+              ],
+              "area_pixels": 161,
+              "height_ratio": 0.08,
+              "width_ratio": 0.275,
+              "aspect_hw": 0.10909090909090909,
+              "near_side": true,
+              "accepted": false,
+              "first_rejection": "Chiều cao",
+              "failed_conditions": [
+                "Chiều cao",
+                "Diện tích và h/w"
+              ],
+              "foreign_pixels_inside_bbox": 0
+            },
+            {
+              "line": 0,
+              "component_id": 4,
+              "bbox_local": [
+                4,
+                7,
+                7,
+                68
+              ],
+              "bbox_plate": [
+                4,
+                7,
+                7,
+                68
+              ],
+              "area_pixels": 214,
+              "height_ratio": 0.9066666666666666,
+              "width_ratio": 0.035,
+              "aspect_hw": 9.714285714285714,
+              "near_side": true,
+              "accepted": false,
+              "first_rejection": "Dải hẹp sát cạnh",
+              "failed_conditions": [
+                "Dải hẹp sát cạnh"
+              ],
+              "foreign_pixels_inside_bbox": 0
+            },
+            {
+              "line": 0,
+              "component_id": 5,
+              "bbox_local": [
+                80,
+                7,
+                6,
+                4
+              ],
+              "bbox_plate": [
+                80,
+                7,
+                6,
+                4
+              ],
+              "area_pixels": 15,
+              "height_ratio": 0.05333333333333334,
+              "width_ratio": 0.03,
+              "aspect_hw": 0.6666666666666666,
+              "near_side": false,
+              "accepted": false,
+              "first_rejection": "Chiều cao",
+              "failed_conditions": [
+                "Chiều cao",
+                "Diện tích và h/w"
+              ],
+              "foreign_pixels_inside_bbox": 0
+            },
+            {
+              "line": 0,
+              "component_id": 6,
+              "bbox_local": [
+                91,
+                8,
+                2,
+                1
+              ],
+              "bbox_plate": [
+                91,
+                8,
+                2,
+                1
+              ],
+              "area_pixels": 2,
+              "height_ratio": 0.013333333333333334,
+              "width_ratio": 0.01,
+              "aspect_hw": 0.5,
+              "near_side": false,
+              "accepted": false,
+              "first_rejection": "Chiều cao",
+              "failed_conditions": [
+                "Chiều cao",
+                "Rộng tối thiểu",
+                "Diện tích và h/w"
+              ],
+              "foreign_pixels_inside_bbox": 0
+            },
+            {
+              "line": 0,
+              "component_id": 7,
+              "bbox_local": [
+                112,
+                8,
+                1,
+                2
+              ],
+              "bbox_plate": [
+                112,
+                8,
+                1,
+                2
+              ],
+              "area_pixels": 2,
+              "height_ratio": 0.02666666666666667,
+              "width_ratio": 0.005,
+              "aspect_hw": 2.0,
+              "near_side": false,
+              "accepted": false,
+              "first_rejection": "Chiều cao",
+              "failed_conditions": [
+                "Chiều cao",
+                "Rộng tối thiểu",
+                "Diện tích và h/w"
+              ],
+              "foreign_pixels_inside_bbox": 0
+            },
+            {
+              "line": 0,
+              "component_id": 8,
+              "bbox_local": [
+                118,
+                11,
+                22,
+                60
+              ],
+              "bbox_plate": [
+                118,
+                11,
+                22,
+                60
+              ],
+              "area_pixels": 683,
+              "height_ratio": 0.8,
+              "width_ratio": 0.11,
+              "aspect_hw": 2.727272727272727,
+              "near_side": false,
+              "accepted": true,
+              "first_rejection": null,
+              "failed_conditions": [],
+              "foreign_pixels_inside_bbox": 0
+            },
+            {
+              "line": 0,
+              "component_id": 9,
+              "bbox_local": [
+                194,
+                11,
+                2,
+                64
+              ],
+              "bbox_plate": [
+                194,
+                11,
+                2,
+                64
+              ],
+              "area_pixels": 126,
+              "height_ratio": 0.8533333333333334,
+              "width_ratio": 0.01,
+              "aspect_hw": 32.0,
+              "near_side": true,
+              "accepted": false,
+              "first_rejection": "Rộng tối thiểu",
+              "failed_conditions": [
+                "Rộng tối thiểu",
+                "Dải hẹp sát cạnh"
+              ],
+              "foreign_pixels_inside_bbox": 0
+            },
+            {
+              "line": 0,
+              "component_id": 10,
+              "bbox_local": [
+                32,
+                14,
+                25,
+                57
+              ],
+              "bbox_plate": [
+                32,
+                14,
+                25,
+                57
+              ],
+              "area_pixels": 707,
+              "height_ratio": 0.76,
+              "width_ratio": 0.125,
+              "aspect_hw": 2.28,
+              "near_side": false,
+              "accepted": true,
+              "first_rejection": null,
+              "failed_conditions": [],
+              "foreign_pixels_inside_bbox": 0
+            },
+            {
+              "line": 0,
+              "component_id": 11,
+              "bbox_local": [
+                61,
+                15,
+                23,
+                56
+              ],
+              "bbox_plate": [
+                61,
+                15,
+                23,
+                56
+              ],
+              "area_pixels": 730,
+              "height_ratio": 0.7466666666666667,
+              "width_ratio": 0.115,
+              "aspect_hw": 2.4347826086956523,
+              "near_side": false,
+              "accepted": true,
+              "first_rejection": null,
+              "failed_conditions": [],
+              "foreign_pixels_inside_bbox": 0
+            },
+            {
+              "line": 0,
+              "component_id": 12,
+              "bbox_local": [
+                145,
+                14,
+                17,
+                58
+              ],
+              "bbox_plate": [
+                145,
+                14,
+                17,
+                58
+              ],
+              "area_pixels": 464,
+              "height_ratio": 0.7733333333333333,
+              "width_ratio": 0.085,
+              "aspect_hw": 3.411764705882353,
+              "near_side": false,
+              "accepted": true,
+              "first_rejection": null,
+              "failed_conditions": [],
+              "foreign_pixels_inside_bbox": 4
+            },
+            {
+              "line": 0,
+              "component_id": 13,
+              "bbox_local": [
+                96,
+                40,
+                11,
+                8
+              ],
+              "bbox_plate": [
+                96,
+                40,
+                11,
+                8
+              ],
+              "area_pixels": 75,
+              "height_ratio": 0.10666666666666667,
+              "width_ratio": 0.055,
+              "aspect_hw": 0.7272727272727273,
+              "near_side": false,
+              "accepted": false,
+              "first_rejection": "Chiều cao",
+              "failed_conditions": [
+                "Chiều cao",
+                "Diện tích và h/w"
+              ],
+              "foreign_pixels_inside_bbox": 0
+            },
+            {
+              "line": 0,
+              "component_id": 14,
+              "bbox_local": [
+                146,
+                41,
+                1,
+                2
+              ],
+              "bbox_plate": [
+                146,
+                41,
+                1,
+                2
+              ],
+              "area_pixels": 2,
+              "height_ratio": 0.02666666666666667,
+              "width_ratio": 0.005,
+              "aspect_hw": 2.0,
+              "near_side": false,
+              "accepted": false,
+              "first_rejection": "Chiều cao",
+              "failed_conditions": [
+                "Chiều cao",
+                "Rộng tối thiểu",
+                "Diện tích và h/w"
+              ],
+              "foreign_pixels_inside_bbox": 0
+            },
+            {
+              "line": 0,
+              "component_id": 15,
+              "bbox_local": [
+                168,
+                61,
+                1,
+                2
+              ],
+              "bbox_plate": [
+                168,
+                61,
+                1,
+                2
+              ],
+              "area_pixels": 2,
+              "height_ratio": 0.02666666666666667,
+              "width_ratio": 0.005,
+              "aspect_hw": 2.0,
+              "near_side": false,
+              "accepted": false,
+              "first_rejection": "Chiều cao",
+              "failed_conditions": [
+                "Chiều cao",
+                "Rộng tối thiểu",
+                "Diện tích và h/w"
+              ],
+              "foreign_pixels_inside_bbox": 0
+            },
+            {
+              "line": 0,
+              "component_id": 16,
+              "bbox_local": [
+                144,
+                64,
+                2,
+                2
+              ],
+              "bbox_plate": [
+                144,
+                64,
+                2,
+                2
+              ],
+              "area_pixels": 4,
+              "height_ratio": 0.02666666666666667,
+              "width_ratio": 0.01,
+              "aspect_hw": 1.0,
+              "near_side": false,
+              "accepted": false,
+              "first_rejection": "Chiều cao",
+              "failed_conditions": [
+                "Chiều cao",
+                "Rộng tối thiểu",
+                "Diện tích và h/w"
+              ],
+              "foreign_pixels_inside_bbox": 0
+            },
+            {
+              "line": 0,
+              "component_id": 17,
+              "bbox_local": [
+                94,
+                67,
+                4,
+                2
+              ],
+              "bbox_plate": [
+                94,
+                67,
+                4,
+                2
+              ],
+              "area_pixels": 6,
+              "height_ratio": 0.02666666666666667,
+              "width_ratio": 0.02,
+              "aspect_hw": 0.5,
+              "near_side": false,
+              "accepted": false,
+              "first_rejection": "Chiều cao",
+              "failed_conditions": [
+                "Chiều cao",
+                "Rộng tối thiểu",
+                "Diện tích và h/w"
+              ],
+              "foreign_pixels_inside_bbox": 0
+            },
+            {
+              "line": 0,
+              "component_id": 18,
+              "bbox_local": [
+                173,
+                67,
+                2,
+                6
+              ],
+              "bbox_plate": [
+                173,
+                67,
+                2,
+                6
+              ],
+              "area_pixels": 8,
+              "height_ratio": 0.08,
+              "width_ratio": 0.01,
+              "aspect_hw": 3.0,
+              "near_side": false,
+              "accepted": false,
+              "first_rejection": "Chiều cao",
+              "failed_conditions": [
+                "Chiều cao",
+                "Rộng tối thiểu",
+                "Diện tích và h/w"
+              ],
+              "foreign_pixels_inside_bbox": 0
+            },
+            {
+              "line": 0,
+              "component_id": 19,
+              "bbox_local": [
+                88,
+                70,
+                1,
+                1
+              ],
+              "bbox_plate": [
+                88,
+                70,
+                1,
+                1
+              ],
+              "area_pixels": 1,
+              "height_ratio": 0.013333333333333334,
+              "width_ratio": 0.005,
+              "aspect_hw": 1.0,
+              "near_side": false,
+              "accepted": false,
+              "first_rejection": "Chiều cao",
+              "failed_conditions": [
+                "Chiều cao",
+                "Rộng tối thiểu",
+                "Diện tích và h/w"
+              ],
+              "foreign_pixels_inside_bbox": 0
+            },
+            {
+              "line": 0,
+              "component_id": 20,
+              "bbox_local": [
+                140,
+                71,
+                3,
+                3
+              ],
+              "bbox_plate": [
+                140,
+                71,
+                3,
+                3
+              ],
+              "area_pixels": 5,
+              "height_ratio": 0.04,
+              "width_ratio": 0.015,
+              "aspect_hw": 1.0,
+              "near_side": false,
+              "accepted": false,
+              "first_rejection": "Chiều cao",
+              "failed_conditions": [
+                "Chiều cao",
+                "Rộng tối thiểu",
+                "Diện tích và h/w"
+              ],
+              "foreign_pixels_inside_bbox": 0
+            },
+            {
+              "line": 0,
+              "component_id": 21,
+              "bbox_local": [
+                25,
+                73,
+                1,
+                1
+              ],
+              "bbox_plate": [
+                25,
+                73,
+                1,
+                1
+              ],
+              "area_pixels": 1,
+              "height_ratio": 0.013333333333333334,
+              "width_ratio": 0.005,
+              "aspect_hw": 1.0,
+              "near_side": false,
+              "accepted": false,
+              "first_rejection": "Chiều cao",
+              "failed_conditions": [
+                "Chiều cao",
+                "Rộng tối thiểu",
+                "Diện tích và h/w"
+              ],
+              "foreign_pixels_inside_bbox": 0
+            },
+            {
+              "line": 0,
+              "component_id": 22,
+              "bbox_local": [
+                146,
+                73,
+                1,
+                1
+              ],
+              "bbox_plate": [
+                146,
+                73,
+                1,
+                1
+              ],
+              "area_pixels": 1,
+              "height_ratio": 0.013333333333333334,
+              "width_ratio": 0.005,
+              "aspect_hw": 1.0,
+              "near_side": false,
+              "accepted": false,
+              "first_rejection": "Chiều cao",
+              "failed_conditions": [
+                "Chiều cao",
+                "Rộng tối thiểu",
+                "Diện tích và h/w"
+              ],
+              "foreign_pixels_inside_bbox": 0
+            },
+            {
+              "line": 0,
+              "component_id": 23,
+              "bbox_local": [
+                31,
+                74,
+                1,
+                1
+              ],
+              "bbox_plate": [
+                31,
+                74,
+                1,
+                1
+              ],
+              "area_pixels": 1,
+              "height_ratio": 0.013333333333333334,
+              "width_ratio": 0.005,
+              "aspect_hw": 1.0,
+              "near_side": false,
+              "accepted": false,
+              "first_rejection": "Chiều cao",
+              "failed_conditions": [
+                "Chiều cao",
+                "Rộng tối thiểu",
+                "Diện tích và h/w"
+              ],
+              "foreign_pixels_inside_bbox": 0
+            }
+          ]
+        },
+        {
+          "line_index": 1,
+          "region": [
+            75,
+            153
+          ],
+          "shape_hw": [
+            78,
+            200
+          ],
+          "foreground_components": 21,
+          "funnel": [
+            21,
+            7,
+            7,
+            6,
+            6,
+            5
+          ],
+          "components": [
+            {
+              "line": 1,
+              "component_id": 1,
+              "bbox_local": [
+                4,
+                0,
+                184,
+                74
+              ],
+              "bbox_plate": [
+                4,
+                75,
+                184,
+                74
+              ],
+              "area_pixels": 1142,
+              "height_ratio": 0.9487179487179487,
+              "width_ratio": 0.92,
+              "aspect_hw": 0.40217391304347827,
+              "near_side": true,
+              "accepted": false,
+              "first_rejection": "Rộng tối đa",
+              "failed_conditions": [
+                "Rộng tối đa",
+                "Diện tích và h/w"
+              ],
+              "foreign_pixels_inside_bbox": 3108
+            },
+            {
+              "line": 1,
+              "component_id": 2,
+              "bbox_local": [
+                31,
+                0,
+                1,
+                1
+              ],
+              "bbox_plate": [
+                31,
+                75,
+                1,
+                1
+              ],
+              "area_pixels": 1,
+              "height_ratio": 0.01282051282051282,
+              "width_ratio": 0.005,
+              "aspect_hw": 1.0,
+              "near_side": false,
+              "accepted": false,
+              "first_rejection": "Chiều cao",
+              "failed_conditions": [
+                "Chiều cao",
+                "Rộng tối thiểu",
+                "Diện tích và h/w"
+              ],
+              "foreign_pixels_inside_bbox": 0
+            },
+            {
+              "line": 1,
+              "component_id": 3,
+              "bbox_local": [
+                191,
+                0,
+                5,
+                67
+              ],
+              "bbox_plate": [
+                191,
+                75,
+                5,
+                67
+              ],
+              "area_pixels": 196,
+              "height_ratio": 0.8589743589743589,
+              "width_ratio": 0.025,
+              "aspect_hw": 13.4,
+              "near_side": true,
+              "accepted": false,
+              "first_rejection": "Dải hẹp sát cạnh",
+              "failed_conditions": [
+                "Dải hẹp sát cạnh"
+              ],
+              "foreign_pixels_inside_bbox": 0
+            },
+            {
+              "line": 1,
+              "component_id": 4,
+              "bbox_local": [
+                39,
+                3,
+                4,
+                3
+              ],
+              "bbox_plate": [
+                39,
+                78,
+                4,
+                3
+              ],
+              "area_pixels": 10,
+              "height_ratio": 0.038461538461538464,
+              "width_ratio": 0.02,
+              "aspect_hw": 0.75,
+              "near_side": false,
+              "accepted": false,
+              "first_rejection": "Chiều cao",
+              "failed_conditions": [
+                "Chiều cao",
+                "Rộng tối thiểu",
+                "Diện tích và h/w"
+              ],
+              "foreign_pixels_inside_bbox": 0
+            },
+            {
+              "line": 1,
+              "component_id": 5,
+              "bbox_local": [
+                84,
+                2,
+                3,
+                2
+              ],
+              "bbox_plate": [
+                84,
+                77,
+                3,
+                2
+              ],
+              "area_pixels": 4,
+              "height_ratio": 0.02564102564102564,
+              "width_ratio": 0.015,
+              "aspect_hw": 0.6666666666666666,
+              "near_side": false,
+              "accepted": false,
+              "first_rejection": "Chiều cao",
+              "failed_conditions": [
+                "Chiều cao",
+                "Rộng tối thiểu",
+                "Diện tích và h/w"
+              ],
+              "foreign_pixels_inside_bbox": 0
+            },
+            {
+              "line": 1,
+              "component_id": 6,
+              "bbox_local": [
+                122,
+                2,
+                2,
+                1
+              ],
+              "bbox_plate": [
+                122,
+                77,
+                2,
+                1
+              ],
+              "area_pixels": 2,
+              "height_ratio": 0.01282051282051282,
+              "width_ratio": 0.01,
+              "aspect_hw": 0.5,
+              "near_side": false,
+              "accepted": false,
+              "first_rejection": "Chiều cao",
+              "failed_conditions": [
+                "Chiều cao",
+                "Rộng tối thiểu",
+                "Diện tích và h/w"
+              ],
+              "foreign_pixels_inside_bbox": 0
+            },
+            {
+              "line": 1,
+              "component_id": 7,
+              "bbox_local": [
+                128,
+                5,
+                23,
+                57
+              ],
+              "bbox_plate": [
+                128,
+                80,
+                23,
+                57
+              ],
+              "area_pixels": 532,
+              "height_ratio": 0.7307692307692307,
+              "width_ratio": 0.115,
+              "aspect_hw": 2.4782608695652173,
+              "near_side": false,
+              "accepted": true,
+              "first_rejection": null,
+              "failed_conditions": [],
+              "foreign_pixels_inside_bbox": 8
+            },
+            {
+              "line": 1,
+              "component_id": 8,
+              "bbox_local": [
+                16,
+                7,
+                22,
+                55
+              ],
+              "bbox_plate": [
+                16,
+                82,
+                22,
+                55
+              ],
+              "area_pixels": 757,
+              "height_ratio": 0.7051282051282052,
+              "width_ratio": 0.11,
+              "aspect_hw": 2.5,
+              "near_side": false,
+              "accepted": true,
+              "first_rejection": null,
+              "failed_conditions": [],
+              "foreign_pixels_inside_bbox": 0
+            },
+            {
+              "line": 1,
+              "component_id": 9,
+              "bbox_local": [
+                49,
+                6,
+                24,
+                56
+              ],
+              "bbox_plate": [
+                49,
+                81,
+                24,
+                56
+              ],
+              "area_pixels": 533,
+              "height_ratio": 0.717948717948718,
+              "width_ratio": 0.12,
+              "aspect_hw": 2.3333333333333335,
+              "near_side": false,
+              "accepted": true,
+              "first_rejection": null,
+              "failed_conditions": [],
+              "foreign_pixels_inside_bbox": 6
+            },
+            {
+              "line": 1,
+              "component_id": 10,
+              "bbox_local": [
+                79,
+                6,
+                4,
+                26
+              ],
+              "bbox_plate": [
+                79,
+                81,
+                4,
+                26
+              ],
+              "area_pixels": 51,
+              "height_ratio": 0.3333333333333333,
+              "width_ratio": 0.02,
+              "aspect_hw": 6.5,
+              "near_side": false,
+              "accepted": false,
+              "first_rejection": "Chiều cao",
+              "failed_conditions": [
+                "Chiều cao",
+                "Rộng tối thiểu"
+              ],
+              "foreign_pixels_inside_bbox": 0
+            },
+            {
+              "line": 1,
+              "component_id": 11,
+              "bbox_local": [
+                84,
+                7,
+                23,
+                55
+              ],
+              "bbox_plate": [
+                84,
+                82,
+                23,
+                55
+              ],
+              "area_pixels": 504,
+              "height_ratio": 0.7051282051282052,
+              "width_ratio": 0.115,
+              "aspect_hw": 2.391304347826087,
+              "near_side": false,
+              "accepted": true,
+              "first_rejection": null,
+              "failed_conditions": [],
+              "foreign_pixels_inside_bbox": 0
+            },
+            {
+              "line": 1,
+              "component_id": 12,
+              "bbox_local": [
+                162,
+                7,
+                23,
+                53
+              ],
+              "bbox_plate": [
+                162,
+                82,
+                23,
+                53
+              ],
+              "area_pixels": 631,
+              "height_ratio": 0.6794871794871795,
+              "width_ratio": 0.115,
+              "aspect_hw": 2.3043478260869565,
+              "near_side": false,
+              "accepted": true,
+              "first_rejection": null,
+              "failed_conditions": [],
+              "foreign_pixels_inside_bbox": 0
+            },
+            {
+              "line": 1,
+              "component_id": 13,
+              "bbox_local": [
+                51,
+                24,
+                2,
+                2
+              ],
+              "bbox_plate": [
+                51,
+                99,
+                2,
+                2
+              ],
+              "area_pixels": 4,
+              "height_ratio": 0.02564102564102564,
+              "width_ratio": 0.01,
+              "aspect_hw": 1.0,
+              "near_side": false,
+              "accepted": false,
+              "first_rejection": "Chiều cao",
+              "failed_conditions": [
+                "Chiều cao",
+                "Rộng tối thiểu",
+                "Diện tích và h/w"
+              ],
+              "foreign_pixels_inside_bbox": 0
+            },
+            {
+              "line": 1,
+              "component_id": 14,
+              "bbox_local": [
+                110,
+                28,
+                1,
+                1
+              ],
+              "bbox_plate": [
+                110,
+                103,
+                1,
+                1
+              ],
+              "area_pixels": 1,
+              "height_ratio": 0.01282051282051282,
+              "width_ratio": 0.005,
+              "aspect_hw": 1.0,
+              "near_side": false,
+              "accepted": false,
+              "first_rejection": "Chiều cao",
+              "failed_conditions": [
+                "Chiều cao",
+                "Rộng tối thiểu",
+                "Diện tích và h/w"
+              ],
+              "foreign_pixels_inside_bbox": 0
+            },
+            {
+              "line": 1,
+              "component_id": 15,
+              "bbox_local": [
+                124,
+                31,
+                1,
+                3
+              ],
+              "bbox_plate": [
+                124,
+                106,
+                1,
+                3
+              ],
+              "area_pixels": 3,
+              "height_ratio": 0.038461538461538464,
+              "width_ratio": 0.005,
+              "aspect_hw": 3.0,
+              "near_side": false,
+              "accepted": false,
+              "first_rejection": "Chiều cao",
+              "failed_conditions": [
+                "Chiều cao",
+                "Rộng tối thiểu",
+                "Diện tích và h/w"
+              ],
+              "foreign_pixels_inside_bbox": 0
+            },
+            {
+              "line": 1,
+              "component_id": 16,
+              "bbox_local": [
+                47,
+                32,
+                1,
+                2
+              ],
+              "bbox_plate": [
+                47,
+                107,
+                1,
+                2
+              ],
+              "area_pixels": 2,
+              "height_ratio": 0.02564102564102564,
+              "width_ratio": 0.005,
+              "aspect_hw": 2.0,
+              "near_side": false,
+              "accepted": false,
+              "first_rejection": "Chiều cao",
+              "failed_conditions": [
+                "Chiều cao",
+                "Rộng tối thiểu",
+                "Diện tích và h/w"
+              ],
+              "foreign_pixels_inside_bbox": 0
+            },
+            {
+              "line": 1,
+              "component_id": 17,
+              "bbox_local": [
+                71,
+                52,
+                1,
+                2
+              ],
+              "bbox_plate": [
+                71,
+                127,
+                1,
+                2
+              ],
+              "area_pixels": 2,
+              "height_ratio": 0.02564102564102564,
+              "width_ratio": 0.005,
+              "aspect_hw": 2.0,
+              "near_side": false,
+              "accepted": false,
+              "first_rejection": "Chiều cao",
+              "failed_conditions": [
+                "Chiều cao",
+                "Rộng tối thiểu",
+                "Diện tích và h/w"
+              ],
+              "foreign_pixels_inside_bbox": 0
+            },
+            {
+              "line": 1,
+              "component_id": 18,
+              "bbox_local": [
+                113,
+                54,
+                9,
+                8
+              ],
+              "bbox_plate": [
+                113,
+                129,
+                9,
+                8
+              ],
+              "area_pixels": 60,
+              "height_ratio": 0.10256410256410256,
+              "width_ratio": 0.045,
+              "aspect_hw": 0.8888888888888888,
+              "near_side": false,
+              "accepted": false,
+              "first_rejection": "Chiều cao",
+              "failed_conditions": [
+                "Chiều cao",
+                "Diện tích và h/w"
+              ],
+              "foreign_pixels_inside_bbox": 0
+            },
+            {
+              "line": 1,
+              "component_id": 19,
+              "bbox_local": [
+                145,
+                56,
+                3,
+                3
+              ],
+              "bbox_plate": [
+                145,
+                131,
+                3,
+                3
+              ],
+              "area_pixels": 8,
+              "height_ratio": 0.038461538461538464,
+              "width_ratio": 0.015,
+              "aspect_hw": 1.0,
+              "near_side": false,
+              "accepted": false,
+              "first_rejection": "Chiều cao",
+              "failed_conditions": [
+                "Chiều cao",
+                "Rộng tối thiểu",
+                "Diện tích và h/w"
+              ],
+              "foreign_pixels_inside_bbox": 0
+            },
+            {
+              "line": 1,
+              "component_id": 20,
+              "bbox_local": [
+                154,
+                57,
+                1,
+                2
+              ],
+              "bbox_plate": [
+                154,
+                132,
+                1,
+                2
+              ],
+              "area_pixels": 2,
+              "height_ratio": 0.02564102564102564,
+              "width_ratio": 0.005,
+              "aspect_hw": 2.0,
+              "near_side": false,
+              "accepted": false,
+              "first_rejection": "Chiều cao",
+              "failed_conditions": [
+                "Chiều cao",
+                "Rộng tối thiểu",
+                "Diện tích và h/w"
+              ],
+              "foreign_pixels_inside_bbox": 0
+            },
+            {
+              "line": 1,
+              "component_id": 21,
+              "bbox_local": [
+                78,
+                60,
+                1,
+                1
+              ],
+              "bbox_plate": [
+                78,
+                135,
+                1,
+                1
+              ],
+              "area_pixels": 1,
+              "height_ratio": 0.01282051282051282,
+              "width_ratio": 0.005,
+              "aspect_hw": 1.0,
+              "near_side": false,
+              "accepted": false,
+              "first_rejection": "Chiều cao",
+              "failed_conditions": [
+                "Chiều cao",
+                "Rộng tối thiểu",
+                "Diện tích và h/w"
+              ],
+              "foreign_pixels_inside_bbox": 0
+            }
+          ]
+        }
+      ],
+      "characters": [
+        {
+          "reading_index": 0,
+          "line": 0,
+          "index": 0,
+          "bbox_plate": [
+            32,
+            14,
+            25,
+            57
+          ],
+          "raw_shape_hw": [
+            57,
+            25
+          ],
+          "normalized_shape_hw": [
+            48,
+            32
+          ],
+          "foreground_bbox": [
+            0,
+            0,
+            25,
+            57
+          ],
+          "scale": 0.7719298245614035,
+          "resized_wh": [
+            19,
+            44
+          ],
+          "canvas_wh": [
+            32,
+            48
+          ],
+          "left": 6,
+          "top": 2,
+          "right_padding": 7,
+          "bottom_padding": 2
+        },
+        {
+          "reading_index": 1,
+          "line": 0,
+          "index": 1,
+          "bbox_plate": [
+            61,
+            15,
+            23,
+            56
+          ],
+          "raw_shape_hw": [
+            56,
+            23
+          ],
+          "normalized_shape_hw": [
+            48,
+            32
+          ],
+          "foreground_bbox": [
+            0,
+            0,
+            23,
+            56
+          ],
+          "scale": 0.7857142857142857,
+          "resized_wh": [
+            18,
+            44
+          ],
+          "canvas_wh": [
+            32,
+            48
+          ],
+          "left": 7,
+          "top": 2,
+          "right_padding": 7,
+          "bottom_padding": 2
+        },
+        {
+          "reading_index": 2,
+          "line": 0,
+          "index": 2,
+          "bbox_plate": [
+            118,
+            11,
+            22,
+            60
+          ],
+          "raw_shape_hw": [
+            60,
+            22
+          ],
+          "normalized_shape_hw": [
+            48,
+            32
+          ],
+          "foreground_bbox": [
+            0,
+            0,
+            22,
+            60
+          ],
+          "scale": 0.7333333333333333,
+          "resized_wh": [
+            16,
+            44
+          ],
+          "canvas_wh": [
+            32,
+            48
+          ],
+          "left": 8,
+          "top": 2,
+          "right_padding": 8,
+          "bottom_padding": 2
+        },
+        {
+          "reading_index": 3,
+          "line": 0,
+          "index": 3,
+          "bbox_plate": [
+            145,
+            14,
+            17,
+            58
+          ],
+          "raw_shape_hw": [
+            58,
+            17
+          ],
+          "normalized_shape_hw": [
+            48,
+            32
+          ],
+          "foreground_bbox": [
+            0,
+            0,
+            17,
+            58
+          ],
+          "scale": 0.7586206896551724,
+          "resized_wh": [
+            13,
+            44
+          ],
+          "canvas_wh": [
+            32,
+            48
+          ],
+          "left": 9,
+          "top": 2,
+          "right_padding": 10,
+          "bottom_padding": 2
+        },
+        {
+          "reading_index": 4,
+          "line": 1,
+          "index": 0,
+          "bbox_plate": [
+            16,
+            82,
+            22,
+            55
+          ],
+          "raw_shape_hw": [
+            55,
+            22
+          ],
+          "normalized_shape_hw": [
+            48,
+            32
+          ],
+          "foreground_bbox": [
+            0,
+            0,
+            22,
+            55
+          ],
+          "scale": 0.8,
+          "resized_wh": [
+            18,
+            44
+          ],
+          "canvas_wh": [
+            32,
+            48
+          ],
+          "left": 7,
+          "top": 2,
+          "right_padding": 7,
+          "bottom_padding": 2
+        },
+        {
+          "reading_index": 5,
+          "line": 1,
+          "index": 1,
+          "bbox_plate": [
+            49,
+            81,
+            24,
+            56
+          ],
+          "raw_shape_hw": [
+            56,
+            24
+          ],
+          "normalized_shape_hw": [
+            48,
+            32
+          ],
+          "foreground_bbox": [
+            0,
+            0,
+            24,
+            56
+          ],
+          "scale": 0.7857142857142857,
+          "resized_wh": [
+            19,
+            44
+          ],
+          "canvas_wh": [
+            32,
+            48
+          ],
+          "left": 6,
+          "top": 2,
+          "right_padding": 7,
+          "bottom_padding": 2
+        },
+        {
+          "reading_index": 6,
+          "line": 1,
+          "index": 2,
+          "bbox_plate": [
+            84,
+            82,
+            23,
+            55
+          ],
+          "raw_shape_hw": [
+            55,
+            23
+          ],
+          "normalized_shape_hw": [
+            48,
+            32
+          ],
+          "foreground_bbox": [
+            0,
+            0,
+            23,
+            55
+          ],
+          "scale": 0.8,
+          "resized_wh": [
+            18,
+            44
+          ],
+          "canvas_wh": [
+            32,
+            48
+          ],
+          "left": 7,
+          "top": 2,
+          "right_padding": 7,
+          "bottom_padding": 2
+        },
+        {
+          "reading_index": 7,
+          "line": 1,
+          "index": 3,
+          "bbox_plate": [
+            128,
+            80,
+            23,
+            57
+          ],
+          "raw_shape_hw": [
+            57,
+            23
+          ],
+          "normalized_shape_hw": [
+            48,
+            32
+          ],
+          "foreground_bbox": [
+            0,
+            0,
+            23,
+            57
+          ],
+          "scale": 0.7719298245614035,
+          "resized_wh": [
+            18,
+            44
+          ],
+          "canvas_wh": [
+            32,
+            48
+          ],
+          "left": 7,
+          "top": 2,
+          "right_padding": 7,
+          "bottom_padding": 2
+        },
+        {
+          "reading_index": 8,
+          "line": 1,
+          "index": 4,
+          "bbox_plate": [
+            162,
+            82,
+            23,
+            53
+          ],
+          "raw_shape_hw": [
+            53,
+            23
+          ],
+          "normalized_shape_hw": [
+            48,
+            32
+          ],
+          "foreground_bbox": [
+            0,
+            0,
+            23,
+            53
+          ],
+          "scale": 0.8301886792452831,
+          "resized_wh": [
+            19,
+            44
+          ],
+          "canvas_wh": [
+            32,
+            48
+          ],
+          "left": 6,
+          "top": 2,
+          "right_padding": 7,
+          "bottom_padding": 2
+        }
+      ],
+      "counts_by_line": [
+        4,
+        5
+      ],
+      "character_count": 9,
+      "debug_keys": [
+        "plate_gray",
+        "plate_blurred",
+        "plate_binary",
+        "plate_border_cleaned",
+        "line_0",
+        "line_1",
+        "segmented_plate",
+        "normalized_characters"
+      ],
+      "normalized_strip_shape_hw": [
+        48,
+        288
+      ],
+      "input_unchanged": true
+    },
+    {
+      "sample_id": "040",
+      "plate_shape_hwc": [
+        192,
+        200,
+        3
+      ],
+      "detector_bbox_original": [
+        175,
+        72,
+        74,
+        71
+      ],
+      "margin": 5,
+      "removed_foreground_pixels": 1502,
+      "line_regions": [
+        [
+          0,
+          106
+        ],
+        [
+          106,
+          192
+        ]
+      ],
+      "search_rows": [
+        67,
+        124
+      ],
+      "cut_row": 106,
+      "projection_at_cut": 13.0,
+      "smoothed_at_cut": 10.4,
+      "projection": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        7.0,
+        7.0,
+        11.0,
+        15.0,
+        81.0,
+        122.0,
+        133.0,
+        153.0,
+        173.0,
+        182.0,
+        151.0,
+        109.0,
+        77.0,
+        47.0,
+        14.0,
+        5.0,
+        13.0,
+        36.0,
+        65.0,
+        90.0,
+        138.0,
+        153.0,
+        128.0,
+        101.0,
+        71.0,
+        22.0,
+        19.0,
+        19.0,
+        18.0,
+        31.0,
+        48.0,
+        55.0,
+        90.0,
+        98.0,
+        100.0,
+        95.0,
+        96.0,
+        97.0,
+        89.0,
+        73.0,
+        64.0,
+        60.0,
+        56.0,
+        53.0,
+        53.0,
+        54.0,
+        51.0,
+        50.0,
+        49.0,
+        51.0,
+        49.0,
+        50.0,
+        53.0,
+        58.0,
+        58.0,
+        60.0,
+        62.0,
+        68.0,
+        76.0,
+        77.0,
+        73.0,
+        73.0,
+        73.0,
+        70.0,
+        64.0,
+        59.0,
+        54.0,
+        49.0,
+        48.0,
+        38.0,
+        37.0,
+        35.0,
+        36.0,
+        35.0,
+        35.0,
+        34.0,
+        36.0,
+        35.0,
+        35.0,
+        35.0,
+        36.0,
+        42.0,
+        47.0,
+        52.0,
+        53.0,
+        62.0,
+        68.0,
+        73.0,
+        73.0,
+        69.0,
+        62.0,
+        48.0,
+        31.0,
+        22.0,
+        12.0,
+        15.0,
+        12.0,
+        9.0,
+        8.0,
+        13.0,
+        15.0,
+        13.0,
+        4.0,
+        7.0,
+        16.0,
+        34.0,
+        45.0,
+        60.0,
+        77.0,
+        88.0,
+        97.0,
+        96.0,
+        92.0,
+        87.0,
+        77.0,
+        71.0,
+        67.0,
+        64.0,
+        58.0,
+        58.0,
+        58.0,
+        60.0,
+        61.0,
+        62.0,
+        63.0,
+        66.0,
+        65.0,
+        65.0,
+        66.0,
+        66.0,
+        66.0,
+        65.0,
+        66.0,
+        68.0,
+        65.0,
+        65.0,
+        65.0,
+        64.0,
+        62.0,
+        65.0,
+        68.0,
+        70.0,
+        70.0,
+        70.0,
+        70.0,
+        67.0,
+        69.0,
+        69.0,
+        68.0,
+        67.0,
+        68.0,
+        67.0,
+        67.0,
+        67.0,
+        67.0,
+        67.0,
+        68.0,
+        73.0,
+        83.0,
+        88.0,
+        96.0,
+        100.0,
+        98.0,
+        96.0,
+        91.0,
+        77.0,
+        56.0,
+        48.0,
+        32.0,
+        16.0,
+        10.0,
+        10.0,
+        20.0,
+        44.0,
+        54.0,
+        77.0,
+        86.0,
+        53.0,
+        42.0,
+        25.0,
+        8.0,
+        17.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "smoothed_projection": [
+        0.0,
+        0.0,
+        0.0,
+        1.4000000000000001,
+        2.8000000000000003,
+        5.0,
+        8.0,
+        24.2,
+        47.2,
+        72.4,
+        100.80000000000001,
+        132.4,
+        152.6,
+        158.40000000000003,
+        153.60000000000002,
+        138.4,
+        113.2,
+        79.60000000000001,
+        50.4,
+        31.200000000000003,
+        23.0,
+        26.6,
+        41.8,
+        68.4,
+        96.4,
+        114.80000000000001,
+        122.00000000000001,
+        118.20000000000002,
+        95.00000000000001,
+        68.2,
+        46.4,
+        29.800000000000004,
+        21.8,
+        27.000000000000004,
+        34.2,
+        48.400000000000006,
+        64.4,
+        78.2,
+        87.6,
+        95.8,
+        97.20000000000002,
+        95.4,
+        90.0,
+        83.8,
+        76.60000000000001,
+        68.4,
+        61.20000000000001,
+        57.2,
+        55.2,
+        53.400000000000006,
+        52.2,
+        51.400000000000006,
+        51.0,
+        50.0,
+        49.8,
+        50.4,
+        52.2,
+        53.6,
+        55.800000000000004,
+        58.2,
+        61.2,
+        64.8,
+        68.60000000000001,
+        71.2,
+        73.4,
+        74.4,
+        73.2,
+        70.60000000000001,
+        67.8,
+        64.0,
+        59.2,
+        54.800000000000004,
+        49.60000000000001,
+        45.2,
+        41.400000000000006,
+        38.800000000000004,
+        36.2,
+        35.6,
+        35.0,
+        35.2,
+        35.0,
+        35.0,
+        35.0,
+        35.4,
+        36.6,
+        39.0,
+        42.4,
+        46.0,
+        51.2,
+        56.400000000000006,
+        61.6,
+        65.80000000000001,
+        69.0,
+        69.00000000000001,
+        65.0,
+        56.60000000000001,
+        46.400000000000006,
+        35.0,
+        25.6,
+        18.4,
+        14.000000000000002,
+        11.200000000000001,
+        11.4,
+        11.4,
+        11.6,
+        10.600000000000001,
+        10.4,
+        11.0,
+        14.8,
+        21.200000000000003,
+        32.400000000000006,
+        46.4,
+        60.800000000000004,
+        73.4,
+        83.60000000000001,
+        90.00000000000001,
+        92.00000000000001,
+        89.80000000000003,
+        84.60000000000002,
+        78.80000000000001,
+        73.2,
+        67.4,
+        63.60000000000001,
+        61.00000000000001,
+        59.6,
+        59.00000000000001,
+        59.800000000000004,
+        60.800000000000004,
+        62.400000000000006,
+        63.400000000000006,
+        64.2,
+        65.0,
+        65.60000000000001,
+        65.60000000000001,
+        65.60000000000001,
+        65.8,
+        66.20000000000002,
+        66.0,
+        65.80000000000001,
+        65.80000000000001,
+        65.4,
+        64.2,
+        64.19999999999999,
+        64.80000000000001,
+        65.80000000000001,
+        67.0,
+        68.6,
+        69.6,
+        69.4,
+        69.2,
+        69.0,
+        68.6,
+        68.0,
+        68.2,
+        67.80000000000001,
+        67.4,
+        67.2,
+        67.2,
+        67.0,
+        67.2,
+        68.4,
+        71.60000000000001,
+        75.80000000000001,
+        81.60000000000001,
+        88.0,
+        93.0,
+        95.60000000000001,
+        96.2,
+        92.4,
+        83.60000000000001,
+        73.6,
+        60.800000000000004,
+        45.800000000000004,
+        32.400000000000006,
+        23.2,
+        17.6,
+        20.0,
+        27.6,
+        41.0,
+        56.2,
+        62.800000000000004,
+        62.400000000000006,
+        56.6,
+        42.800000000000004,
+        29.0,
+        18.4,
+        10.0,
+        5.0,
+        3.4000000000000004,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "lines": [
+        {
+          "line_index": 0,
+          "region": [
+            0,
+            106
+          ],
+          "shape_hw": [
+            106,
+            200
+          ],
+          "foreground_components": 17,
+          "funnel": [
+            17,
+            5,
+            5,
+            4,
+            4,
+            4
+          ],
+          "components": [
+            {
+              "line": 0,
+              "component_id": 1,
+              "bbox_local": [
+                45,
+                5,
+                1,
+                1
+              ],
+              "bbox_plate": [
+                45,
+                5,
+                1,
+                1
+              ],
+              "area_pixels": 1,
+              "height_ratio": 0.009433962264150943,
+              "width_ratio": 0.005,
+              "aspect_hw": 1.0,
+              "near_side": false,
+              "accepted": false,
+              "first_rejection": "Chiều cao",
+              "failed_conditions": [
+                "Chiều cao",
+                "Rộng tối thiểu",
+                "Diện tích và h/w"
+              ],
+              "foreign_pixels_inside_bbox": 0
+            },
+            {
+              "line": 0,
+              "component_id": 2,
+              "bbox_local": [
+                5,
+                5,
+                190,
+                19
+              ],
+              "bbox_plate": [
+                5,
+                5,
+                190,
+                19
+              ],
+              "area_pixels": 1291,
+              "height_ratio": 0.1792452830188679,
+              "width_ratio": 0.95,
+              "aspect_hw": 0.1,
+              "near_side": true,
+              "accepted": false,
+              "first_rejection": "Chiều cao",
+              "failed_conditions": [
+                "Chiều cao",
+                "Rộng tối đa",
+                "Diện tích và h/w"
+              ],
+              "foreign_pixels_inside_bbox": 110
+            },
+            {
+              "line": 0,
+              "component_id": 3,
+              "bbox_local": [
+                142,
+                7,
+                1,
+                1
+              ],
+              "bbox_plate": [
+                142,
+                7,
+                1,
+                1
+              ],
+              "area_pixels": 1,
+              "height_ratio": 0.009433962264150943,
+              "width_ratio": 0.005,
+              "aspect_hw": 1.0,
+              "near_side": false,
+              "accepted": false,
+              "first_rejection": "Chiều cao",
+              "failed_conditions": [
+                "Chiều cao",
+                "Rộng tối thiểu",
+                "Diện tích và h/w"
+              ],
+              "foreign_pixels_inside_bbox": 0
+            },
+            {
+              "line": 0,
+              "component_id": 4,
+              "bbox_local": [
+                5,
+                21,
+                189,
+                85
+              ],
+              "bbox_plate": [
+                5,
+                21,
+                189,
+                85
+              ],
+              "area_pixels": 1568,
+              "height_ratio": 0.8018867924528302,
+              "width_ratio": 0.945,
+              "aspect_hw": 0.4497354497354497,
+              "near_side": true,
+              "accepted": false,
+              "first_rejection": "Rộng tối đa",
+              "failed_conditions": [
+                "Rộng tối đa",
+                "Diện tích và h/w"
+              ],
+              "foreign_pixels_inside_bbox": 3105
+            },
+            {
+              "line": 0,
+              "component_id": 5,
+              "bbox_local": [
+                116,
+                34,
+                23,
+                63
+              ],
+              "bbox_plate": [
+                116,
+                34,
+                23,
+                63
+              ],
+              "area_pixels": 890,
+              "height_ratio": 0.5943396226415094,
+              "width_ratio": 0.115,
+              "aspect_hw": 2.739130434782609,
+              "near_side": false,
+              "accepted": true,
+              "first_rejection": null,
+              "failed_conditions": [],
+              "foreign_pixels_inside_bbox": 0
+            },
+            {
+              "line": 0,
+              "component_id": 6,
+              "bbox_local": [
+                144,
+                34,
+                16,
+                63
+              ],
+              "bbox_plate": [
+                144,
+                34,
+                16,
+                63
+              ],
+              "area_pixels": 511,
+              "height_ratio": 0.5943396226415094,
+              "width_ratio": 0.08,
+              "aspect_hw": 3.9375,
+              "near_side": false,
+              "accepted": true,
+              "first_rejection": null,
+              "failed_conditions": [],
+              "foreign_pixels_inside_bbox": 0
+            },
+            {
+              "line": 0,
+              "component_id": 7,
+              "bbox_local": [
+                33,
+                36,
+                24,
+                63
+              ],
+              "bbox_plate": [
+                33,
+                36,
+                24,
+                63
+              ],
+              "area_pixels": 739,
+              "height_ratio": 0.5943396226415094,
+              "width_ratio": 0.12,
+              "aspect_hw": 2.625,
+              "near_side": false,
+              "accepted": true,
+              "first_rejection": null,
+              "failed_conditions": [],
+              "foreign_pixels_inside_bbox": 0
+            },
+            {
+              "line": 0,
+              "component_id": 8,
+              "bbox_local": [
+                61,
+                37,
+                22,
+                62
+              ],
+              "bbox_plate": [
+                61,
+                37,
+                22,
+                62
+              ],
+              "area_pixels": 784,
+              "height_ratio": 0.5849056603773585,
+              "width_ratio": 0.11,
+              "aspect_hw": 2.8181818181818183,
+              "near_side": false,
+              "accepted": true,
+              "first_rejection": null,
+              "failed_conditions": [],
+              "foreign_pixels_inside_bbox": 0
+            },
+            {
+              "line": 0,
+              "component_id": 9,
+              "bbox_local": [
+                107,
+                42,
+                2,
+                3
+              ],
+              "bbox_plate": [
+                107,
+                42,
+                2,
+                3
+              ],
+              "area_pixels": 6,
+              "height_ratio": 0.02830188679245283,
+              "width_ratio": 0.01,
+              "aspect_hw": 1.5,
+              "near_side": false,
+              "accepted": false,
+              "first_rejection": "Chiều cao",
+              "failed_conditions": [
+                "Chiều cao",
+                "Rộng tối thiểu",
+                "Diện tích và h/w"
+              ],
+              "foreign_pixels_inside_bbox": 0
+            },
+            {
+              "line": 0,
+              "component_id": 10,
+              "bbox_local": [
+                94,
+                62,
+                13,
+                10
+              ],
+              "bbox_plate": [
+                94,
+                62,
+                13,
+                10
+              ],
+              "area_pixels": 90,
+              "height_ratio": 0.09433962264150944,
+              "width_ratio": 0.065,
+              "aspect_hw": 0.7692307692307693,
+              "near_side": false,
+              "accepted": false,
+              "first_rejection": "Chiều cao",
+              "failed_conditions": [
+                "Chiều cao",
+                "Diện tích và h/w"
+              ],
+              "foreign_pixels_inside_bbox": 0
+            },
+            {
+              "line": 0,
+              "component_id": 11,
+              "bbox_local": [
+                189,
+                91,
+                5,
+                13
+              ],
+              "bbox_plate": [
+                189,
+                91,
+                5,
+                13
+              ],
+              "area_pixels": 49,
+              "height_ratio": 0.12264150943396226,
+              "width_ratio": 0.025,
+              "aspect_hw": 2.6,
+              "near_side": true,
+              "accepted": false,
+              "first_rejection": "Chiều cao",
+              "failed_conditions": [
+                "Chiều cao",
+                "Dải hẹp sát cạnh"
+              ],
+              "foreign_pixels_inside_bbox": 0
+            },
+            {
+              "line": 0,
+              "component_id": 12,
+              "bbox_local": [
+                165,
+                99,
+                6,
+                3
+              ],
+              "bbox_plate": [
+                165,
+                99,
+                6,
+                3
+              ],
+              "area_pixels": 12,
+              "height_ratio": 0.02830188679245283,
+              "width_ratio": 0.03,
+              "aspect_hw": 0.5,
+              "near_side": false,
+              "accepted": false,
+              "first_rejection": "Chiều cao",
+              "failed_conditions": [
+                "Chiều cao",
+                "Diện tích và h/w"
+              ],
+              "foreign_pixels_inside_bbox": 0
+            },
+            {
+              "line": 0,
+              "component_id": 13,
+              "bbox_local": [
+                60,
+                103,
+                3,
+                2
+              ],
+              "bbox_plate": [
+                60,
+                103,
+                3,
+                2
+              ],
+              "area_pixels": 4,
+              "height_ratio": 0.018867924528301886,
+              "width_ratio": 0.015,
+              "aspect_hw": 0.6666666666666666,
+              "near_side": false,
+              "accepted": false,
+              "first_rejection": "Chiều cao",
+              "failed_conditions": [
+                "Chiều cao",
+                "Rộng tối thiểu",
+                "Diện tích và h/w"
+              ],
+              "foreign_pixels_inside_bbox": 0
+            },
+            {
+              "line": 0,
+              "component_id": 14,
+              "bbox_local": [
+                29,
+                104,
+                3,
+                2
+              ],
+              "bbox_plate": [
+                29,
+                104,
+                3,
+                2
+              ],
+              "area_pixels": 5,
+              "height_ratio": 0.018867924528301886,
+              "width_ratio": 0.015,
+              "aspect_hw": 0.6666666666666666,
+              "near_side": false,
+              "accepted": false,
+              "first_rejection": "Chiều cao",
+              "failed_conditions": [
+                "Chiều cao",
+                "Rộng tối thiểu",
+                "Diện tích và h/w"
+              ],
+              "foreign_pixels_inside_bbox": 0
+            },
+            {
+              "line": 0,
+              "component_id": 15,
+              "bbox_local": [
+                115,
+                105,
+                1,
+                1
+              ],
+              "bbox_plate": [
+                115,
+                105,
+                1,
+                1
+              ],
+              "area_pixels": 1,
+              "height_ratio": 0.009433962264150943,
+              "width_ratio": 0.005,
+              "aspect_hw": 1.0,
+              "near_side": false,
+              "accepted": false,
+              "first_rejection": "Chiều cao",
+              "failed_conditions": [
+                "Chiều cao",
+                "Rộng tối thiểu",
+                "Diện tích và h/w"
+              ],
+              "foreign_pixels_inside_bbox": 0
+            },
+            {
+              "line": 0,
+              "component_id": 16,
+              "bbox_local": [
+                123,
+                104,
+                3,
+                2
+              ],
+              "bbox_plate": [
+                123,
+                104,
+                3,
+                2
+              ],
+              "area_pixels": 4,
+              "height_ratio": 0.018867924528301886,
+              "width_ratio": 0.015,
+              "aspect_hw": 0.6666666666666666,
+              "near_side": false,
+              "accepted": false,
+              "first_rejection": "Chiều cao",
+              "failed_conditions": [
+                "Chiều cao",
+                "Rộng tối thiểu",
+                "Diện tích và h/w"
+              ],
+              "foreign_pixels_inside_bbox": 0
+            },
+            {
+              "line": 0,
+              "component_id": 17,
+              "bbox_local": [
+                156,
+                104,
+                3,
+                2
+              ],
+              "bbox_plate": [
+                156,
+                104,
+                3,
+                2
+              ],
+              "area_pixels": 4,
+              "height_ratio": 0.018867924528301886,
+              "width_ratio": 0.015,
+              "aspect_hw": 0.6666666666666666,
+              "near_side": false,
+              "accepted": false,
+              "first_rejection": "Chiều cao",
+              "failed_conditions": [
+                "Chiều cao",
+                "Rộng tối thiểu",
+                "Diện tích và h/w"
+              ],
+              "foreign_pixels_inside_bbox": 0
+            }
+          ]
+        },
+        {
+          "line_index": 1,
+          "region": [
+            106,
+            192
+          ],
+          "shape_hw": [
+            86,
+            200
+          ],
+          "foreground_components": 34,
+          "funnel": [
+            34,
+            5,
+            5,
+            5,
+            5,
+            5
+          ],
+          "components": [
+            {
+              "line": 1,
+              "component_id": 1,
+              "bbox_local": [
+                7,
+                0,
+                5,
+                15
+              ],
+              "bbox_plate": [
+                7,
+                106,
+                5,
+                15
+              ],
+              "area_pixels": 51,
+              "height_ratio": 0.1744186046511628,
+              "width_ratio": 0.025,
+              "aspect_hw": 3.0,
+              "near_side": true,
+              "accepted": false,
+              "first_rejection": "Chiều cao",
+              "failed_conditions": [
+                "Chiều cao",
+                "Dải hẹp sát cạnh"
+              ],
+              "foreign_pixels_inside_bbox": 0
+            },
+            {
+              "line": 1,
+              "component_id": 2,
+              "bbox_local": [
+                75,
+                0,
+                3,
+                1
+              ],
+              "bbox_plate": [
+                75,
+                106,
+                3,
+                1
+              ],
+              "area_pixels": 3,
+              "height_ratio": 0.011627906976744186,
+              "width_ratio": 0.015,
+              "aspect_hw": 0.3333333333333333,
+              "near_side": false,
+              "accepted": false,
+              "first_rejection": "Chiều cao",
+              "failed_conditions": [
+                "Chiều cao",
+                "Rộng tối thiểu",
+                "Diện tích và h/w"
+              ],
+              "foreign_pixels_inside_bbox": 0
+            },
+            {
+              "line": 1,
+              "component_id": 3,
+              "bbox_local": [
+                115,
+                0,
+                1,
+                1
+              ],
+              "bbox_plate": [
+                115,
+                106,
+                1,
+                1
+              ],
+              "area_pixels": 1,
+              "height_ratio": 0.011627906976744186,
+              "width_ratio": 0.005,
+              "aspect_hw": 1.0,
+              "near_side": false,
+              "accepted": false,
+              "first_rejection": "Chiều cao",
+              "failed_conditions": [
+                "Chiều cao",
+                "Rộng tối thiểu",
+                "Diện tích và h/w"
+              ],
+              "foreign_pixels_inside_bbox": 0
+            },
+            {
+              "line": 1,
+              "component_id": 4,
+              "bbox_local": [
+                123,
+                0,
+                2,
+                1
+              ],
+              "bbox_plate": [
+                123,
+                106,
+                2,
+                1
+              ],
+              "area_pixels": 2,
+              "height_ratio": 0.011627906976744186,
+              "width_ratio": 0.01,
+              "aspect_hw": 0.5,
+              "near_side": false,
+              "accepted": false,
+              "first_rejection": "Chiều cao",
+              "failed_conditions": [
+                "Chiều cao",
+                "Rộng tối thiểu",
+                "Diện tích và h/w"
+              ],
+              "foreign_pixels_inside_bbox": 0
+            },
+            {
+              "line": 1,
+              "component_id": 5,
+              "bbox_local": [
+                156,
+                0,
+                2,
+                1
+              ],
+              "bbox_plate": [
+                156,
+                106,
+                2,
+                1
+              ],
+              "area_pixels": 2,
+              "height_ratio": 0.011627906976744186,
+              "width_ratio": 0.01,
+              "aspect_hw": 0.5,
+              "near_side": false,
+              "accepted": false,
+              "first_rejection": "Chiều cao",
+              "failed_conditions": [
+                "Chiều cao",
+                "Rộng tối thiểu",
+                "Diện tích và h/w"
+              ],
+              "foreign_pixels_inside_bbox": 0
+            },
+            {
+              "line": 1,
+              "component_id": 6,
+              "bbox_local": [
+                161,
+                2,
+                34,
+                70
+              ],
+              "bbox_plate": [
+                161,
+                108,
+                34,
+                70
+              ],
+              "area_pixels": 797,
+              "height_ratio": 0.813953488372093,
+              "width_ratio": 0.17,
+              "aspect_hw": 2.0588235294117645,
+              "near_side": true,
+              "accepted": true,
+              "first_rejection": null,
+              "failed_conditions": [],
+              "foreign_pixels_inside_bbox": 50
+            },
+            {
+              "line": 1,
+              "component_id": 7,
+              "bbox_local": [
+                188,
+                2,
+                5,
+                10
+              ],
+              "bbox_plate": [
+                188,
+                108,
+                5,
+                10
+              ],
+              "area_pixels": 35,
+              "height_ratio": 0.11627906976744186,
+              "width_ratio": 0.025,
+              "aspect_hw": 2.0,
+              "near_side": true,
+              "accepted": false,
+              "first_rejection": "Chiều cao",
+              "failed_conditions": [
+                "Chiều cao",
+                "Dải hẹp sát cạnh"
+              ],
+              "foreign_pixels_inside_bbox": 0
+            },
+            {
+              "line": 1,
+              "component_id": 8,
+              "bbox_local": [
+                40,
+                4,
+                1,
+                1
+              ],
+              "bbox_plate": [
+                40,
+                110,
+                1,
+                1
+              ],
+              "area_pixels": 1,
+              "height_ratio": 0.011627906976744186,
+              "width_ratio": 0.005,
+              "aspect_hw": 1.0,
+              "near_side": false,
+              "accepted": false,
+              "first_rejection": "Chiều cao",
+              "failed_conditions": [
+                "Chiều cao",
+                "Rộng tối thiểu",
+                "Diện tích và h/w"
+              ],
+              "foreign_pixels_inside_bbox": 0
+            },
+            {
+              "line": 1,
+              "component_id": 9,
+              "bbox_local": [
+                77,
+                5,
+                2,
+                3
+              ],
+              "bbox_plate": [
+                77,
+                111,
+                2,
+                3
+              ],
+              "area_pixels": 6,
+              "height_ratio": 0.03488372093023256,
+              "width_ratio": 0.01,
+              "aspect_hw": 1.5,
+              "near_side": false,
+              "accepted": false,
+              "first_rejection": "Chiều cao",
+              "failed_conditions": [
+                "Chiều cao",
+                "Rộng tối thiểu",
+                "Diện tích và h/w"
+              ],
+              "foreign_pixels_inside_bbox": 0
+            },
+            {
+              "line": 1,
+              "component_id": 10,
+              "bbox_local": [
+                84,
+                5,
+                22,
+                62
+              ],
+              "bbox_plate": [
+                84,
+                111,
+                22,
+                62
+              ],
+              "area_pixels": 878,
+              "height_ratio": 0.7209302325581395,
+              "width_ratio": 0.11,
+              "aspect_hw": 2.8181818181818183,
+              "near_side": false,
+              "accepted": true,
+              "first_rejection": null,
+              "failed_conditions": [],
+              "foreign_pixels_inside_bbox": 0
+            },
+            {
+              "line": 1,
+              "component_id": 11,
+              "bbox_local": [
+                127,
+                4,
+                23,
+                61
+              ],
+              "bbox_plate": [
+                127,
+                110,
+                23,
+                61
+              ],
+              "area_pixels": 871,
+              "height_ratio": 0.7093023255813954,
+              "width_ratio": 0.115,
+              "aspect_hw": 2.652173913043478,
+              "near_side": false,
+              "accepted": true,
+              "first_rejection": null,
+              "failed_conditions": [],
+              "foreign_pixels_inside_bbox": 0
+            },
+            {
+              "line": 1,
+              "component_id": 12,
+              "bbox_local": [
+                155,
+                4,
+                1,
+                1
+              ],
+              "bbox_plate": [
+                155,
+                110,
+                1,
+                1
+              ],
+              "area_pixels": 1,
+              "height_ratio": 0.011627906976744186,
+              "width_ratio": 0.005,
+              "aspect_hw": 1.0,
+              "near_side": false,
+              "accepted": false,
+              "first_rejection": "Chiều cao",
+              "failed_conditions": [
+                "Chiều cao",
+                "Rộng tối thiểu",
+                "Diện tích và h/w"
+              ],
+              "foreign_pixels_inside_bbox": 0
+            },
+            {
+              "line": 1,
+              "component_id": 13,
+              "bbox_local": [
+                50,
+                6,
+                22,
+                62
+              ],
+              "bbox_plate": [
+                50,
+                112,
+                22,
+                62
+              ],
+              "area_pixels": 872,
+              "height_ratio": 0.7209302325581395,
+              "width_ratio": 0.11,
+              "aspect_hw": 2.8181818181818183,
+              "near_side": false,
+              "accepted": true,
+              "first_rejection": null,
+              "failed_conditions": [],
+              "foreign_pixels_inside_bbox": 0
+            },
+            {
+              "line": 1,
+              "component_id": 14,
+              "bbox_local": [
+                15,
+                8,
+                23,
+                70
+              ],
+              "bbox_plate": [
+                15,
+                114,
+                23,
+                70
+              ],
+              "area_pixels": 871,
+              "height_ratio": 0.813953488372093,
+              "width_ratio": 0.115,
+              "aspect_hw": 3.0434782608695654,
+              "near_side": false,
+              "accepted": true,
+              "first_rejection": null,
+              "failed_conditions": [],
+              "foreign_pixels_inside_bbox": 10
+            },
+            {
+              "line": 1,
+              "component_id": 15,
+              "bbox_local": [
+                191,
+                17,
+                1,
+                2
+              ],
+              "bbox_plate": [
+                191,
+                123,
+                1,
+                2
+              ],
+              "area_pixels": 2,
+              "height_ratio": 0.023255813953488372,
+              "width_ratio": 0.005,
+              "aspect_hw": 2.0,
+              "near_side": true,
+              "accepted": false,
+              "first_rejection": "Chiều cao",
+              "failed_conditions": [
+                "Chiều cao",
+                "Rộng tối thiểu",
+                "Diện tích và h/w",
+                "Dải hẹp sát cạnh"
+              ],
+              "foreign_pixels_inside_bbox": 0
+            },
+            {
+              "line": 1,
+              "component_id": 16,
+              "bbox_local": [
+                6,
+                19,
+                4,
+                16
+              ],
+              "bbox_plate": [
+                6,
+                125,
+                4,
+                16
+              ],
+              "area_pixels": 49,
+              "height_ratio": 0.18604651162790697,
+              "width_ratio": 0.02,
+              "aspect_hw": 4.0,
+              "near_side": true,
+              "accepted": false,
+              "first_rejection": "Chiều cao",
+              "failed_conditions": [
+                "Chiều cao",
+                "Rộng tối thiểu",
+                "Dải hẹp sát cạnh"
+              ],
+              "foreign_pixels_inside_bbox": 0
+            },
+            {
+              "line": 1,
+              "component_id": 17,
+              "bbox_local": [
+                191,
+                20,
+                2,
+                5
+              ],
+              "bbox_plate": [
+                191,
+                126,
+                2,
+                5
+              ],
+              "area_pixels": 9,
+              "height_ratio": 0.05813953488372093,
+              "width_ratio": 0.01,
+              "aspect_hw": 2.5,
+              "near_side": true,
+              "accepted": false,
+              "first_rejection": "Chiều cao",
+              "failed_conditions": [
+                "Chiều cao",
+                "Rộng tối thiểu",
+                "Diện tích và h/w",
+                "Dải hẹp sát cạnh"
+              ],
+              "foreign_pixels_inside_bbox": 0
+            },
+            {
+              "line": 1,
+              "component_id": 18,
+              "bbox_local": [
+                159,
+                36,
+                1,
+                1
+              ],
+              "bbox_plate": [
+                159,
+                142,
+                1,
+                1
+              ],
+              "area_pixels": 1,
+              "height_ratio": 0.011627906976744186,
+              "width_ratio": 0.005,
+              "aspect_hw": 1.0,
+              "near_side": false,
+              "accepted": false,
+              "first_rejection": "Chiều cao",
+              "failed_conditions": [
+                "Chiều cao",
+                "Rộng tối thiểu",
+                "Diện tích và h/w"
+              ],
+              "foreign_pixels_inside_bbox": 0
+            },
+            {
+              "line": 1,
+              "component_id": 19,
+              "bbox_local": [
+                6,
+                39,
+                3,
+                5
+              ],
+              "bbox_plate": [
+                6,
+                145,
+                3,
+                5
+              ],
+              "area_pixels": 13,
+              "height_ratio": 0.05813953488372093,
+              "width_ratio": 0.015,
+              "aspect_hw": 1.6666666666666667,
+              "near_side": true,
+              "accepted": false,
+              "first_rejection": "Chiều cao",
+              "failed_conditions": [
+                "Chiều cao",
+                "Rộng tối thiểu",
+                "Dải hẹp sát cạnh"
+              ],
+              "foreign_pixels_inside_bbox": 0
+            },
+            {
+              "line": 1,
+              "component_id": 20,
+              "bbox_local": [
+                156,
+                45,
+                1,
+                3
+              ],
+              "bbox_plate": [
+                156,
+                151,
+                1,
+                3
+              ],
+              "area_pixels": 3,
+              "height_ratio": 0.03488372093023256,
+              "width_ratio": 0.005,
+              "aspect_hw": 3.0,
+              "near_side": false,
+              "accepted": false,
+              "first_rejection": "Chiều cao",
+              "failed_conditions": [
+                "Chiều cao",
+                "Rộng tối thiểu",
+                "Diện tích và h/w"
+              ],
+              "foreign_pixels_inside_bbox": 0
+            },
+            {
+              "line": 1,
+              "component_id": 21,
+              "bbox_local": [
+                7,
+                58,
+                3,
+                4
+              ],
+              "bbox_plate": [
+                7,
+                164,
+                3,
+                4
+              ],
+              "area_pixels": 9,
+              "height_ratio": 0.046511627906976744,
+              "width_ratio": 0.015,
+              "aspect_hw": 1.3333333333333333,
+              "near_side": true,
+              "accepted": false,
+              "first_rejection": "Chiều cao",
+              "failed_conditions": [
+                "Chiều cao",
+                "Rộng tối thiểu",
+                "Diện tích và h/w",
+                "Dải hẹp sát cạnh"
+              ],
+              "foreign_pixels_inside_bbox": 0
+            },
+            {
+              "line": 1,
+              "component_id": 22,
+              "bbox_local": [
+                113,
+                58,
+                8,
+                10
+              ],
+              "bbox_plate": [
+                113,
+                164,
+                8,
+                10
+              ],
+              "area_pixels": 66,
+              "height_ratio": 0.11627906976744186,
+              "width_ratio": 0.04,
+              "aspect_hw": 1.25,
+              "near_side": false,
+              "accepted": false,
+              "first_rejection": "Chiều cao",
+              "failed_conditions": [
+                "Chiều cao"
+              ],
+              "foreign_pixels_inside_bbox": 0
+            },
+            {
+              "line": 1,
+              "component_id": 23,
+              "bbox_local": [
+                11,
+                60,
+                5,
+                8
+              ],
+              "bbox_plate": [
+                11,
+                166,
+                5,
+                8
+              ],
+              "area_pixels": 27,
+              "height_ratio": 0.09302325581395349,
+              "width_ratio": 0.025,
+              "aspect_hw": 1.6,
+              "near_side": false,
+              "accepted": false,
+              "first_rejection": "Chiều cao",
+              "failed_conditions": [
+                "Chiều cao"
+              ],
+              "foreign_pixels_inside_bbox": 0
+            },
+            {
+              "line": 1,
+              "component_id": 24,
+              "bbox_local": [
+                6,
+                68,
+                2,
+                4
+              ],
+              "bbox_plate": [
+                6,
+                174,
+                2,
+                4
+              ],
+              "area_pixels": 8,
+              "height_ratio": 0.046511627906976744,
+              "width_ratio": 0.01,
+              "aspect_hw": 2.0,
+              "near_side": true,
+              "accepted": false,
+              "first_rejection": "Chiều cao",
+              "failed_conditions": [
+                "Chiều cao",
+                "Rộng tối thiểu",
+                "Diện tích và h/w",
+                "Dải hẹp sát cạnh"
+              ],
+              "foreign_pixels_inside_bbox": 0
+            },
+            {
+              "line": 1,
+              "component_id": 25,
+              "bbox_local": [
+                187,
+                69,
+                3,
+                2
+              ],
+              "bbox_plate": [
+                187,
+                175,
+                3,
+                2
+              ],
+              "area_pixels": 4,
+              "height_ratio": 0.023255813953488372,
+              "width_ratio": 0.015,
+              "aspect_hw": 0.6666666666666666,
+              "near_side": false,
+              "accepted": false,
+              "first_rejection": "Chiều cao",
+              "failed_conditions": [
+                "Chiều cao",
+                "Rộng tối thiểu",
+                "Diện tích và h/w"
+              ],
+              "foreign_pixels_inside_bbox": 0
+            },
+            {
+              "line": 1,
+              "component_id": 26,
+              "bbox_local": [
+                124,
+                71,
+                45,
+                6
+              ],
+              "bbox_plate": [
+                124,
+                177,
+                45,
+                6
+              ],
+              "area_pixels": 161,
+              "height_ratio": 0.06976744186046512,
+              "width_ratio": 0.225,
+              "aspect_hw": 0.13333333333333333,
+              "near_side": false,
+              "accepted": false,
+              "first_rejection": "Chiều cao",
+              "failed_conditions": [
+                "Chiều cao",
+                "Diện tích và h/w"
+              ],
+              "foreign_pixels_inside_bbox": 0
+            },
+            {
+              "line": 1,
+              "component_id": 27,
+              "bbox_local": [
+                118,
+                73,
+                3,
+                3
+              ],
+              "bbox_plate": [
+                118,
+                179,
+                3,
+                3
+              ],
+              "area_pixels": 6,
+              "height_ratio": 0.03488372093023256,
+              "width_ratio": 0.015,
+              "aspect_hw": 1.0,
+              "near_side": false,
+              "accepted": false,
+              "first_rejection": "Chiều cao",
+              "failed_conditions": [
+                "Chiều cao",
+                "Rộng tối thiểu",
+                "Diện tích và h/w"
+              ],
+              "foreign_pixels_inside_bbox": 0
+            },
+            {
+              "line": 1,
+              "component_id": 28,
+              "bbox_local": [
+                46,
+                74,
+                32,
+                5
+              ],
+              "bbox_plate": [
+                46,
+                180,
+                32,
+                5
+              ],
+              "area_pixels": 105,
+              "height_ratio": 0.05813953488372093,
+              "width_ratio": 0.16,
+              "aspect_hw": 0.15625,
+              "near_side": false,
+              "accepted": false,
+              "first_rejection": "Chiều cao",
+              "failed_conditions": [
+                "Chiều cao",
+                "Diện tích và h/w"
+              ],
+              "foreign_pixels_inside_bbox": 0
+            },
+            {
+              "line": 1,
+              "component_id": 29,
+              "bbox_local": [
+                84,
+                74,
+                6,
+                2
+              ],
+              "bbox_plate": [
+                84,
+                180,
+                6,
+                2
+              ],
+              "area_pixels": 7,
+              "height_ratio": 0.023255813953488372,
+              "width_ratio": 0.03,
+              "aspect_hw": 0.3333333333333333,
+              "near_side": false,
+              "accepted": false,
+              "first_rejection": "Chiều cao",
+              "failed_conditions": [
+                "Chiều cao",
+                "Diện tích và h/w"
+              ],
+              "foreign_pixels_inside_bbox": 0
+            },
+            {
+              "line": 1,
+              "component_id": 30,
+              "bbox_local": [
+                91,
+                74,
+                16,
+                5
+              ],
+              "bbox_plate": [
+                91,
+                180,
+                16,
+                5
+              ],
+              "area_pixels": 50,
+              "height_ratio": 0.05813953488372093,
+              "width_ratio": 0.08,
+              "aspect_hw": 0.3125,
+              "near_side": false,
+              "accepted": false,
+              "first_rejection": "Chiều cao",
+              "failed_conditions": [
+                "Chiều cao",
+                "Diện tích và h/w"
+              ],
+              "foreign_pixels_inside_bbox": 0
+            },
+            {
+              "line": 1,
+              "component_id": 31,
+              "bbox_local": [
+                12,
+                77,
+                1,
+                1
+              ],
+              "bbox_plate": [
+                12,
+                183,
+                1,
+                1
+              ],
+              "area_pixels": 1,
+              "height_ratio": 0.011627906976744186,
+              "width_ratio": 0.005,
+              "aspect_hw": 1.0,
+              "near_side": false,
+              "accepted": false,
+              "first_rejection": "Chiều cao",
+              "failed_conditions": [
+                "Chiều cao",
+                "Rộng tối thiểu",
+                "Diện tích và h/w"
+              ],
+              "foreign_pixels_inside_bbox": 0
+            },
+            {
+              "line": 1,
+              "component_id": 32,
+              "bbox_local": [
+                32,
+                77,
+                7,
+                3
+              ],
+              "bbox_plate": [
+                32,
+                183,
+                7,
+                3
+              ],
+              "area_pixels": 17,
+              "height_ratio": 0.03488372093023256,
+              "width_ratio": 0.035,
+              "aspect_hw": 0.42857142857142855,
+              "near_side": false,
+              "accepted": false,
+              "first_rejection": "Chiều cao",
+              "failed_conditions": [
+                "Chiều cao",
+                "Diện tích và h/w"
+              ],
+              "foreign_pixels_inside_bbox": 0
+            },
+            {
+              "line": 1,
+              "component_id": 33,
+              "bbox_local": [
+                187,
+                77,
+                8,
+                4
+              ],
+              "bbox_plate": [
+                187,
+                183,
+                8,
+                4
+              ],
+              "area_pixels": 15,
+              "height_ratio": 0.046511627906976744,
+              "width_ratio": 0.04,
+              "aspect_hw": 0.5,
+              "near_side": true,
+              "accepted": false,
+              "first_rejection": "Chiều cao",
+              "failed_conditions": [
+                "Chiều cao",
+                "Diện tích và h/w"
+              ],
+              "foreign_pixels_inside_bbox": 0
+            },
+            {
+              "line": 1,
+              "component_id": 34,
+              "bbox_local": [
+                174,
+                80,
+                9,
+                1
+              ],
+              "bbox_plate": [
+                174,
+                186,
+                9,
+                1
+              ],
+              "area_pixels": 9,
+              "height_ratio": 0.011627906976744186,
+              "width_ratio": 0.045,
+              "aspect_hw": 0.1111111111111111,
+              "near_side": false,
+              "accepted": false,
+              "first_rejection": "Chiều cao",
+              "failed_conditions": [
+                "Chiều cao",
+                "Diện tích và h/w"
+              ],
+              "foreign_pixels_inside_bbox": 0
+            }
+          ]
+        }
+      ],
+      "characters": [
+        {
+          "reading_index": 0,
+          "line": 0,
+          "index": 0,
+          "bbox_plate": [
+            33,
+            36,
+            24,
+            63
+          ],
+          "raw_shape_hw": [
+            63,
+            24
+          ],
+          "normalized_shape_hw": [
+            48,
+            32
+          ],
+          "foreground_bbox": [
+            0,
+            0,
+            24,
+            63
+          ],
+          "scale": 0.6984126984126984,
+          "resized_wh": [
+            17,
+            44
+          ],
+          "canvas_wh": [
+            32,
+            48
+          ],
+          "left": 7,
+          "top": 2,
+          "right_padding": 8,
+          "bottom_padding": 2
+        },
+        {
+          "reading_index": 1,
+          "line": 0,
+          "index": 1,
+          "bbox_plate": [
+            61,
+            37,
+            22,
+            62
+          ],
+          "raw_shape_hw": [
+            62,
+            22
+          ],
+          "normalized_shape_hw": [
+            48,
+            32
+          ],
+          "foreground_bbox": [
+            0,
+            0,
+            22,
+            62
+          ],
+          "scale": 0.7096774193548387,
+          "resized_wh": [
+            16,
+            44
+          ],
+          "canvas_wh": [
+            32,
+            48
+          ],
+          "left": 8,
+          "top": 2,
+          "right_padding": 8,
+          "bottom_padding": 2
+        },
+        {
+          "reading_index": 2,
+          "line": 0,
+          "index": 2,
+          "bbox_plate": [
+            116,
+            34,
+            23,
+            63
+          ],
+          "raw_shape_hw": [
+            63,
+            23
+          ],
+          "normalized_shape_hw": [
+            48,
+            32
+          ],
+          "foreground_bbox": [
+            0,
+            0,
+            23,
+            63
+          ],
+          "scale": 0.6984126984126984,
+          "resized_wh": [
+            16,
+            44
+          ],
+          "canvas_wh": [
+            32,
+            48
+          ],
+          "left": 8,
+          "top": 2,
+          "right_padding": 8,
+          "bottom_padding": 2
+        },
+        {
+          "reading_index": 3,
+          "line": 0,
+          "index": 3,
+          "bbox_plate": [
+            144,
+            34,
+            16,
+            63
+          ],
+          "raw_shape_hw": [
+            63,
+            16
+          ],
+          "normalized_shape_hw": [
+            48,
+            32
+          ],
+          "foreground_bbox": [
+            0,
+            0,
+            16,
+            63
+          ],
+          "scale": 0.6984126984126984,
+          "resized_wh": [
+            11,
+            44
+          ],
+          "canvas_wh": [
+            32,
+            48
+          ],
+          "left": 10,
+          "top": 2,
+          "right_padding": 11,
+          "bottom_padding": 2
+        },
+        {
+          "reading_index": 4,
+          "line": 1,
+          "index": 0,
+          "bbox_plate": [
+            15,
+            114,
+            23,
+            70
+          ],
+          "raw_shape_hw": [
+            70,
+            23
+          ],
+          "normalized_shape_hw": [
+            48,
+            32
+          ],
+          "foreground_bbox": [
+            0,
+            0,
+            23,
+            70
+          ],
+          "scale": 0.6285714285714286,
+          "resized_wh": [
+            14,
+            44
+          ],
+          "canvas_wh": [
+            32,
+            48
+          ],
+          "left": 9,
+          "top": 2,
+          "right_padding": 9,
+          "bottom_padding": 2
+        },
+        {
+          "reading_index": 5,
+          "line": 1,
+          "index": 1,
+          "bbox_plate": [
+            50,
+            112,
+            22,
+            62
+          ],
+          "raw_shape_hw": [
+            62,
+            22
+          ],
+          "normalized_shape_hw": [
+            48,
+            32
+          ],
+          "foreground_bbox": [
+            0,
+            0,
+            22,
+            62
+          ],
+          "scale": 0.7096774193548387,
+          "resized_wh": [
+            16,
+            44
+          ],
+          "canvas_wh": [
+            32,
+            48
+          ],
+          "left": 8,
+          "top": 2,
+          "right_padding": 8,
+          "bottom_padding": 2
+        },
+        {
+          "reading_index": 6,
+          "line": 1,
+          "index": 2,
+          "bbox_plate": [
+            84,
+            111,
+            22,
+            62
+          ],
+          "raw_shape_hw": [
+            62,
+            22
+          ],
+          "normalized_shape_hw": [
+            48,
+            32
+          ],
+          "foreground_bbox": [
+            0,
+            0,
+            22,
+            62
+          ],
+          "scale": 0.7096774193548387,
+          "resized_wh": [
+            16,
+            44
+          ],
+          "canvas_wh": [
+            32,
+            48
+          ],
+          "left": 8,
+          "top": 2,
+          "right_padding": 8,
+          "bottom_padding": 2
+        },
+        {
+          "reading_index": 7,
+          "line": 1,
+          "index": 3,
+          "bbox_plate": [
+            127,
+            110,
+            23,
+            61
+          ],
+          "raw_shape_hw": [
+            61,
+            23
+          ],
+          "normalized_shape_hw": [
+            48,
+            32
+          ],
+          "foreground_bbox": [
+            0,
+            0,
+            23,
+            61
+          ],
+          "scale": 0.7213114754098361,
+          "resized_wh": [
+            17,
+            44
+          ],
+          "canvas_wh": [
+            32,
+            48
+          ],
+          "left": 7,
+          "top": 2,
+          "right_padding": 8,
+          "bottom_padding": 2
+        },
+        {
+          "reading_index": 8,
+          "line": 1,
+          "index": 4,
+          "bbox_plate": [
+            161,
+            108,
+            34,
+            70
+          ],
+          "raw_shape_hw": [
+            70,
+            34
+          ],
+          "normalized_shape_hw": [
+            48,
+            32
+          ],
+          "foreground_bbox": [
+            0,
+            0,
+            34,
+            70
+          ],
+          "scale": 0.6285714285714286,
+          "resized_wh": [
+            21,
+            44
+          ],
+          "canvas_wh": [
+            32,
+            48
+          ],
+          "left": 5,
+          "top": 2,
+          "right_padding": 6,
+          "bottom_padding": 2
+        }
+      ],
+      "counts_by_line": [
+        4,
+        5
+      ],
+      "character_count": 9,
+      "debug_keys": [
+        "plate_gray",
+        "plate_blurred",
+        "plate_binary",
+        "plate_border_cleaned",
+        "line_0",
+        "line_1",
+        "segmented_plate",
+        "normalized_characters"
+      ],
+      "normalized_strip_shape_hw": [
+        48,
+        288
+      ],
+      "input_unchanged": true
+    }
+  ],
+  "isolation_example": {
+    "line": 1,
+    "component_id": 7,
+    "bbox_plate": [
+      128,
+      80,
+      23,
+      57
+    ],
+    "foreign_pixels_removed": 8
+  },
+  "normalization_examples": [
+    {
+      "reading_index": 0,
+      "foreground_bbox": [
+        0,
+        0,
+        25,
+        57
+      ],
+      "scale": 0.7719298245614035,
+      "resized_wh": [
+        19,
+        44
+      ],
+      "canvas_wh": [
+        32,
+        48
+      ],
+      "left": 6,
+      "top": 2,
+      "right_padding": 7,
+      "bottom_padding": 2
+    },
+    {
+      "reading_index": 3,
+      "foreground_bbox": [
+        0,
+        0,
+        17,
+        58
+      ],
+      "scale": 0.7586206896551724,
+      "resized_wh": [
+        13,
+        44
+      ],
+      "canvas_wh": [
+        32,
+        48
+      ],
+      "left": 9,
+      "top": 2,
+      "right_padding": 10,
+      "bottom_padding": 2
+    },
+    {
+      "reading_index": 4,
+      "foreground_bbox": [
+        0,
+        0,
+        22,
+        55
+      ],
+      "scale": 0.8,
+      "resized_wh": [
+        18,
+        44
+      ],
+      "canvas_wh": [
+        32,
+        48
+      ],
+      "left": 7,
+      "top": 2,
+      "right_padding": 7,
+      "bottom_padding": 2
+    }
+  ],
+  "technical_cases": {
+    "blank_plate": {
+      "characters": 0,
+      "line_regions": [
+        [
+          0,
+          53
+        ],
+        [
+          53,
+          153
+        ]
+      ],
+      "normalized_strip_present": false
+    },
+    "blank_character": {
+      "shape_hw": [
+        48,
+        32
+      ],
+      "white_pixels": 0
+    },
+    "controlled_one_line_crop": {
+      "description": "Dòng trên cắt từ ảnh mẫu; không phải ảnh biển một dòng độc lập",
+      "line_regions": [
+        [
+          0,
+          75
+        ]
+      ],
+      "extracted_regions": 5
+    }
+  }
+}

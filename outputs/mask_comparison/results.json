@@ -1,0 +1,1351 @@
+{
+  "scope": "8 illustrative images with approximate manually drawn boxes; not a detector benchmark",
+  "selection": "Best candidate chosen using reference ONLY for diagnosis, not an implemented detector",
+  "opencv_version": "5.0.0",
+  "detector_sha256": "45e6fbe1e2be8d2f6ef598cde11c95bdbff31cea8a4b987e908cdb490f0124a3",
+  "iou_definition": "intersection area divided by union area of the candidate and manual reference boxes",
+  "records": [
+    {
+      "sample_id": "0000_05696_b",
+      "method": "edge_17x7",
+      "candidate_count": 4,
+      "best_proposal_iou": 0.0073,
+      "best_bbox": [
+        272,
+        42,
+        21,
+        23
+      ],
+      "reference_bbox": [
+        190,
+        24,
+        84,
+        70
+      ]
+    },
+    {
+      "sample_id": "0000_05696_b",
+      "method": "edge_5x5",
+      "candidate_count": 4,
+      "best_proposal_iou": 0.0,
+      "best_bbox": [
+        284,
+        281,
+        69,
+        22
+      ],
+      "reference_bbox": [
+        190,
+        24,
+        84,
+        70
+      ]
+    },
+    {
+      "sample_id": "0000_05696_b",
+      "method": "edge_9x3",
+      "candidate_count": 4,
+      "best_proposal_iou": 0.1252,
+      "best_bbox": [
+        197,
+        46,
+        46,
+        16
+      ],
+      "reference_bbox": [
+        190,
+        24,
+        84,
+        70
+      ]
+    },
+    {
+      "sample_id": "0000_05696_b",
+      "method": "edge_9x5",
+      "candidate_count": 5,
+      "best_proposal_iou": 0.0,
+      "best_bbox": [
+        400,
+        75,
+        16,
+        18
+      ],
+      "reference_bbox": [
+        190,
+        24,
+        84,
+        70
+      ]
+    },
+    {
+      "sample_id": "0000_05696_b",
+      "method": "edge_17x3",
+      "candidate_count": 7,
+      "best_proposal_iou": 0.0073,
+      "best_bbox": [
+        272,
+        42,
+        21,
+        23
+      ],
+      "reference_bbox": [
+        190,
+        24,
+        84,
+        70
+      ]
+    },
+    {
+      "sample_id": "0000_05696_b",
+      "method": "edge_17x11",
+      "candidate_count": 4,
+      "best_proposal_iou": 0.0073,
+      "best_bbox": [
+        272,
+        42,
+        21,
+        23
+      ],
+      "reference_bbox": [
+        190,
+        24,
+        84,
+        70
+      ]
+    },
+    {
+      "sample_id": "0000_05696_b",
+      "method": "edge_25x7",
+      "candidate_count": 2,
+      "best_proposal_iou": 0.0,
+      "best_bbox": [
+        431,
+        30,
+        28,
+        11
+      ],
+      "reference_bbox": [
+        190,
+        24,
+        84,
+        70
+      ]
+    },
+    {
+      "sample_id": "0000_05696_b",
+      "method": "bright_5x5",
+      "candidate_count": 3,
+      "best_proposal_iou": 0.888,
+      "best_bbox": [
+        184,
+        24,
+        87,
+        69
+      ],
+      "reference_bbox": [
+        190,
+        24,
+        84,
+        70
+      ]
+    },
+    {
+      "sample_id": "0000_05696_b",
+      "method": "combined_17x7",
+      "candidate_count": 7,
+      "best_proposal_iou": 0.888,
+      "best_bbox": [
+        184,
+        24,
+        87,
+        69
+      ],
+      "reference_bbox": [
+        190,
+        24,
+        84,
+        70
+      ]
+    },
+    {
+      "sample_id": "0003_07398_b",
+      "method": "edge_17x7",
+      "candidate_count": 11,
+      "best_proposal_iou": 0.4408,
+      "best_bbox": [
+        199,
+        174,
+        85,
+        113
+      ],
+      "reference_bbox": [
+        207,
+        200,
+        73,
+        58
+      ]
+    },
+    {
+      "sample_id": "0003_07398_b",
+      "method": "edge_5x5",
+      "candidate_count": 3,
+      "best_proposal_iou": 0.5474,
+      "best_bbox": [
+        199,
+        196,
+        85,
+        91
+      ],
+      "reference_bbox": [
+        207,
+        200,
+        73,
+        58
+      ]
+    },
+    {
+      "sample_id": "0003_07398_b",
+      "method": "edge_9x3",
+      "candidate_count": 6,
+      "best_proposal_iou": 0.5474,
+      "best_bbox": [
+        199,
+        196,
+        85,
+        91
+      ],
+      "reference_bbox": [
+        207,
+        200,
+        73,
+        58
+      ]
+    },
+    {
+      "sample_id": "0003_07398_b",
+      "method": "edge_9x5",
+      "candidate_count": 3,
+      "best_proposal_iou": 0.5474,
+      "best_bbox": [
+        199,
+        196,
+        85,
+        91
+      ],
+      "reference_bbox": [
+        207,
+        200,
+        73,
+        58
+      ]
+    },
+    {
+      "sample_id": "0003_07398_b",
+      "method": "edge_17x3",
+      "candidate_count": 11,
+      "best_proposal_iou": 0.5474,
+      "best_bbox": [
+        199,
+        196,
+        85,
+        91
+      ],
+      "reference_bbox": [
+        207,
+        200,
+        73,
+        58
+      ]
+    },
+    {
+      "sample_id": "0003_07398_b",
+      "method": "edge_17x11",
+      "candidate_count": 10,
+      "best_proposal_iou": 0.4408,
+      "best_bbox": [
+        199,
+        174,
+        85,
+        113
+      ],
+      "reference_bbox": [
+        207,
+        200,
+        73,
+        58
+      ]
+    },
+    {
+      "sample_id": "0003_07398_b",
+      "method": "edge_25x7",
+      "candidate_count": 7,
+      "best_proposal_iou": 0.0,
+      "best_bbox": [
+        198,
+        105,
+        29,
+        12
+      ],
+      "reference_bbox": [
+        207,
+        200,
+        73,
+        58
+      ]
+    },
+    {
+      "sample_id": "0003_07398_b",
+      "method": "bright_5x5",
+      "candidate_count": 5,
+      "best_proposal_iou": 0.9568,
+      "best_bbox": [
+        206,
+        199,
+        75,
+        59
+      ],
+      "reference_bbox": [
+        207,
+        200,
+        73,
+        58
+      ]
+    },
+    {
+      "sample_id": "0003_07398_b",
+      "method": "combined_17x7",
+      "candidate_count": 16,
+      "best_proposal_iou": 0.9568,
+      "best_bbox": [
+        206,
+        199,
+        75,
+        59
+      ],
+      "reference_bbox": [
+        207,
+        200,
+        73,
+        58
+      ]
+    },
+    {
+      "sample_id": "0014_02176_b",
+      "method": "edge_17x7",
+      "candidate_count": 5,
+      "best_proposal_iou": 0.0,
+      "best_bbox": [
+        403,
+        99,
+        25,
+        13
+      ],
+      "reference_bbox": [
+        177,
+        134,
+        84,
+        65
+      ]
+    },
+    {
+      "sample_id": "0014_02176_b",
+      "method": "edge_5x5",
+      "candidate_count": 2,
+      "best_proposal_iou": 0.1813,
+      "best_bbox": [
+        197,
+        153,
+        30,
+        33
+      ],
+      "reference_bbox": [
+        177,
+        134,
+        84,
+        65
+      ]
+    },
+    {
+      "sample_id": "0014_02176_b",
+      "method": "edge_9x3",
+      "candidate_count": 5,
+      "best_proposal_iou": 0.5217,
+      "best_bbox": [
+        151,
+        131,
+        115,
+        91
+      ],
+      "reference_bbox": [
+        177,
+        134,
+        84,
+        65
+      ]
+    },
+    {
+      "sample_id": "0014_02176_b",
+      "method": "edge_9x5",
+      "candidate_count": 3,
+      "best_proposal_iou": 0.5217,
+      "best_bbox": [
+        151,
+        131,
+        115,
+        91
+      ],
+      "reference_bbox": [
+        177,
+        134,
+        84,
+        65
+      ]
+    },
+    {
+      "sample_id": "0014_02176_b",
+      "method": "edge_17x3",
+      "candidate_count": 6,
+      "best_proposal_iou": 0.0,
+      "best_bbox": [
+        106,
+        64,
+        29,
+        23
+      ],
+      "reference_bbox": [
+        177,
+        134,
+        84,
+        65
+      ]
+    },
+    {
+      "sample_id": "0014_02176_b",
+      "method": "edge_17x11",
+      "candidate_count": 4,
+      "best_proposal_iou": 0.0,
+      "best_bbox": [
+        106,
+        64,
+        28,
+        23
+      ],
+      "reference_bbox": [
+        177,
+        134,
+        84,
+        65
+      ]
+    },
+    {
+      "sample_id": "0014_02176_b",
+      "method": "edge_25x7",
+      "candidate_count": 3,
+      "best_proposal_iou": 0.0,
+      "best_bbox": [
+        262,
+        141,
+        28,
+        11
+      ],
+      "reference_bbox": [
+        177,
+        134,
+        84,
+        65
+      ]
+    },
+    {
+      "sample_id": "0014_02176_b",
+      "method": "bright_5x5",
+      "candidate_count": 2,
+      "best_proposal_iou": 0.8558,
+      "best_bbox": [
+        180,
+        133,
+        79,
+        61
+      ],
+      "reference_bbox": [
+        177,
+        134,
+        84,
+        65
+      ]
+    },
+    {
+      "sample_id": "0014_02176_b",
+      "method": "combined_17x7",
+      "candidate_count": 7,
+      "best_proposal_iou": 0.8558,
+      "best_bbox": [
+        180,
+        133,
+        79,
+        61
+      ],
+      "reference_bbox": [
+        177,
+        134,
+        84,
+        65
+      ]
+    },
+    {
+      "sample_id": "0047_00970_b",
+      "method": "edge_17x7",
+      "candidate_count": 10,
+      "best_proposal_iou": 0.0,
+      "best_bbox": [
+        24,
+        159,
+        41,
+        48
+      ],
+      "reference_bbox": [
+        188,
+        159,
+        64,
+        52
+      ]
+    },
+    {
+      "sample_id": "0047_00970_b",
+      "method": "edge_5x5",
+      "candidate_count": 3,
+      "best_proposal_iou": 0.0,
+      "best_bbox": [
+        290,
+        288,
+        61,
+        15
+      ],
+      "reference_bbox": [
+        188,
+        159,
+        64,
+        52
+      ]
+    },
+    {
+      "sample_id": "0047_00970_b",
+      "method": "edge_9x3",
+      "candidate_count": 7,
+      "best_proposal_iou": 0.4901,
+      "best_bbox": [
+        186,
+        142,
+        97,
+        70
+      ],
+      "reference_bbox": [
+        188,
+        159,
+        64,
+        52
+      ]
+    },
+    {
+      "sample_id": "0047_00970_b",
+      "method": "edge_9x5",
+      "candidate_count": 5,
+      "best_proposal_iou": 0.0,
+      "best_bbox": [
+        244,
+        110,
+        32,
+        20
+      ],
+      "reference_bbox": [
+        188,
+        159,
+        64,
+        52
+      ]
+    },
+    {
+      "sample_id": "0047_00970_b",
+      "method": "edge_17x3",
+      "candidate_count": 11,
+      "best_proposal_iou": 0.055,
+      "best_bbox": [
+        209,
+        155,
+        27,
+        11
+      ],
+      "reference_bbox": [
+        188,
+        159,
+        64,
+        52
+      ]
+    },
+    {
+      "sample_id": "0047_00970_b",
+      "method": "edge_17x11",
+      "candidate_count": 10,
+      "best_proposal_iou": 0.0,
+      "best_bbox": [
+        25,
+        159,
+        39,
+        48
+      ],
+      "reference_bbox": [
+        188,
+        159,
+        64,
+        52
+      ]
+    },
+    {
+      "sample_id": "0047_00970_b",
+      "method": "edge_25x7",
+      "candidate_count": 11,
+      "best_proposal_iou": 0.0,
+      "best_bbox": [
+        29,
+        190,
+        35,
+        16
+      ],
+      "reference_bbox": [
+        188,
+        159,
+        64,
+        52
+      ]
+    },
+    {
+      "sample_id": "0047_00970_b",
+      "method": "bright_5x5",
+      "candidate_count": 4,
+      "best_proposal_iou": 0.7555,
+      "best_bbox": [
+        188,
+        143,
+        63,
+        68
+      ],
+      "reference_bbox": [
+        188,
+        159,
+        64,
+        52
+      ]
+    },
+    {
+      "sample_id": "0047_00970_b",
+      "method": "combined_17x7",
+      "candidate_count": 14,
+      "best_proposal_iou": 0.7555,
+      "best_bbox": [
+        188,
+        143,
+        63,
+        68
+      ],
+      "reference_bbox": [
+        188,
+        159,
+        64,
+        52
+      ]
+    },
+    {
+      "sample_id": "0054_06669_b",
+      "method": "edge_17x7",
+      "candidate_count": 4,
+      "best_proposal_iou": 0.0,
+      "best_bbox": [
+        190,
+        197,
+        37,
+        25
+      ],
+      "reference_bbox": [
+        168,
+        67,
+        80,
+        66
+      ]
+    },
+    {
+      "sample_id": "0054_06669_b",
+      "method": "edge_5x5",
+      "candidate_count": 3,
+      "best_proposal_iou": 0.0545,
+      "best_bbox": [
+        202,
+        89,
+        16,
+        18
+      ],
+      "reference_bbox": [
+        168,
+        67,
+        80,
+        66
+      ]
+    },
+    {
+      "sample_id": "0054_06669_b",
+      "method": "edge_9x3",
+      "candidate_count": 8,
+      "best_proposal_iou": 0.1068,
+      "best_bbox": [
+        195,
+        93,
+        47,
+        12
+      ],
+      "reference_bbox": [
+        168,
+        67,
+        80,
+        66
+      ]
+    },
+    {
+      "sample_id": "0054_06669_b",
+      "method": "edge_9x5",
+      "candidate_count": 6,
+      "best_proposal_iou": 0.0,
+      "best_bbox": [
+        287,
+        153,
+        17,
+        18
+      ],
+      "reference_bbox": [
+        168,
+        67,
+        80,
+        66
+      ]
+    },
+    {
+      "sample_id": "0054_06669_b",
+      "method": "edge_17x3",
+      "candidate_count": 4,
+      "best_proposal_iou": 0.0,
+      "best_bbox": [
+        287,
+        153,
+        17,
+        18
+      ],
+      "reference_bbox": [
+        168,
+        67,
+        80,
+        66
+      ]
+    },
+    {
+      "sample_id": "0054_06669_b",
+      "method": "edge_17x11",
+      "candidate_count": 6,
+      "best_proposal_iou": 0.0,
+      "best_bbox": [
+        190,
+        197,
+        33,
+        25
+      ],
+      "reference_bbox": [
+        168,
+        67,
+        80,
+        66
+      ]
+    },
+    {
+      "sample_id": "0054_06669_b",
+      "method": "edge_25x7",
+      "candidate_count": 7,
+      "best_proposal_iou": 0.0581,
+      "best_bbox": [
+        107,
+        5,
+        182,
+        75
+      ],
+      "reference_bbox": [
+        168,
+        67,
+        80,
+        66
+      ]
+    },
+    {
+      "sample_id": "0054_06669_b",
+      "method": "bright_5x5",
+      "candidate_count": 2,
+      "best_proposal_iou": 0.4538,
+      "best_bbox": [
+        169,
+        31,
+        112,
+        102
+      ],
+      "reference_bbox": [
+        168,
+        67,
+        80,
+        66
+      ]
+    },
+    {
+      "sample_id": "0054_06669_b",
+      "method": "combined_17x7",
+      "candidate_count": 6,
+      "best_proposal_iou": 0.4538,
+      "best_bbox": [
+        169,
+        31,
+        112,
+        102
+      ],
+      "reference_bbox": [
+        168,
+        67,
+        80,
+        66
+      ]
+    },
+    {
+      "sample_id": "020",
+      "method": "edge_17x7",
+      "candidate_count": 8,
+      "best_proposal_iou": 0.0545,
+      "best_bbox": [
+        230,
+        118,
+        52,
+        40
+      ],
+      "reference_bbox": [
+        212,
+        150,
+        83,
+        72
+      ]
+    },
+    {
+      "sample_id": "020",
+      "method": "edge_5x5",
+      "candidate_count": 0,
+      "best_proposal_iou": 0.0,
+      "best_bbox": null,
+      "reference_bbox": [
+        212,
+        150,
+        83,
+        72
+      ]
+    },
+    {
+      "sample_id": "020",
+      "method": "edge_9x3",
+      "candidate_count": 4,
+      "best_proposal_iou": 0.0,
+      "best_bbox": [
+        46,
+        87,
+        15,
+        20
+      ],
+      "reference_bbox": [
+        212,
+        150,
+        83,
+        72
+      ]
+    },
+    {
+      "sample_id": "020",
+      "method": "edge_9x5",
+      "candidate_count": 6,
+      "best_proposal_iou": 0.1469,
+      "best_bbox": [
+        207,
+        97,
+        88,
+        72
+      ],
+      "reference_bbox": [
+        212,
+        150,
+        83,
+        72
+      ]
+    },
+    {
+      "sample_id": "020",
+      "method": "edge_17x3",
+      "candidate_count": 8,
+      "best_proposal_iou": 0.0743,
+      "best_bbox": [
+        215,
+        118,
+        79,
+        40
+      ],
+      "reference_bbox": [
+        212,
+        150,
+        83,
+        72
+      ]
+    },
+    {
+      "sample_id": "020",
+      "method": "edge_17x11",
+      "candidate_count": 7,
+      "best_proposal_iou": 0.0545,
+      "best_bbox": [
+        230,
+        118,
+        52,
+        40
+      ],
+      "reference_bbox": [
+        212,
+        150,
+        83,
+        72
+      ]
+    },
+    {
+      "sample_id": "020",
+      "method": "edge_25x7",
+      "candidate_count": 6,
+      "best_proposal_iou": 0.0556,
+      "best_bbox": [
+        230,
+        121,
+        52,
+        37
+      ],
+      "reference_bbox": [
+        212,
+        150,
+        83,
+        72
+      ]
+    },
+    {
+      "sample_id": "020",
+      "method": "bright_5x5",
+      "candidate_count": 2,
+      "best_proposal_iou": 0.0146,
+      "best_bbox": [
+        228,
+        118,
+        57,
+        34
+      ],
+      "reference_bbox": [
+        212,
+        150,
+        83,
+        72
+      ]
+    },
+    {
+      "sample_id": "020",
+      "method": "combined_17x7",
+      "candidate_count": 10,
+      "best_proposal_iou": 0.0545,
+      "best_bbox": [
+        230,
+        118,
+        52,
+        40
+      ],
+      "reference_bbox": [
+        212,
+        150,
+        83,
+        72
+      ]
+    },
+    {
+      "sample_id": "040",
+      "method": "edge_17x7",
+      "candidate_count": 5,
+      "best_proposal_iou": 0.0873,
+      "best_bbox": [
+        170,
+        34,
+        69,
+        53
+      ],
+      "reference_bbox": [
+        174,
+        76,
+        76,
+        69
+      ]
+    },
+    {
+      "sample_id": "040",
+      "method": "edge_5x5",
+      "candidate_count": 0,
+      "best_proposal_iou": 0.0,
+      "best_bbox": null,
+      "reference_bbox": [
+        174,
+        76,
+        76,
+        69
+      ]
+    },
+    {
+      "sample_id": "040",
+      "method": "edge_9x3",
+      "candidate_count": 2,
+      "best_proposal_iou": 0.1236,
+      "best_bbox": [
+        181,
+        103,
+        54,
+        12
+      ],
+      "reference_bbox": [
+        174,
+        76,
+        76,
+        69
+      ]
+    },
+    {
+      "sample_id": "040",
+      "method": "edge_9x5",
+      "candidate_count": 2,
+      "best_proposal_iou": 0.0308,
+      "best_bbox": [
+        246,
+        81,
+        35,
+        53
+      ],
+      "reference_bbox": [
+        174,
+        76,
+        76,
+        69
+      ]
+    },
+    {
+      "sample_id": "040",
+      "method": "edge_17x3",
+      "candidate_count": 4,
+      "best_proposal_iou": 0.0882,
+      "best_bbox": [
+        170,
+        34,
+        70,
+        53
+      ],
+      "reference_bbox": [
+        174,
+        76,
+        76,
+        69
+      ]
+    },
+    {
+      "sample_id": "040",
+      "method": "edge_17x11",
+      "candidate_count": 5,
+      "best_proposal_iou": 0.0,
+      "best_bbox": [
+        422,
+        136,
+        22,
+        17
+      ],
+      "reference_bbox": [
+        174,
+        76,
+        76,
+        69
+      ]
+    },
+    {
+      "sample_id": "040",
+      "method": "edge_25x7",
+      "candidate_count": 6,
+      "best_proposal_iou": 0.0862,
+      "best_bbox": [
+        182,
+        74,
+        46,
+        12
+      ],
+      "reference_bbox": [
+        174,
+        76,
+        76,
+        69
+      ]
+    },
+    {
+      "sample_id": "040",
+      "method": "bright_5x5",
+      "candidate_count": 2,
+      "best_proposal_iou": 0.8949,
+      "best_bbox": [
+        175,
+        72,
+        74,
+        71
+      ],
+      "reference_bbox": [
+        174,
+        76,
+        76,
+        69
+      ]
+    },
+    {
+      "sample_id": "040",
+      "method": "combined_17x7",
+      "candidate_count": 7,
+      "best_proposal_iou": 0.8949,
+      "best_bbox": [
+        175,
+        72,
+        74,
+        71
+      ],
+      "reference_bbox": [
+        174,
+        76,
+        76,
+        69
+      ]
+    },
+    {
+      "sample_id": "068",
+      "method": "edge_17x7",
+      "candidate_count": 6,
+      "best_proposal_iou": 0.0,
+      "best_bbox": [
+        408,
+        127,
+        37,
+        27
+      ],
+      "reference_bbox": [
+        145,
+        184,
+        80,
+        67
+      ]
+    },
+    {
+      "sample_id": "068",
+      "method": "edge_5x5",
+      "candidate_count": 2,
+      "best_proposal_iou": 0.6455,
+      "best_bbox": [
+        139,
+        169,
+        100,
+        81
+      ],
+      "reference_bbox": [
+        145,
+        184,
+        80,
+        67
+      ]
+    },
+    {
+      "sample_id": "068",
+      "method": "edge_9x3",
+      "candidate_count": 4,
+      "best_proposal_iou": 0.4829,
+      "best_bbox": [
+        128,
+        169,
+        134,
+        81
+      ],
+      "reference_bbox": [
+        145,
+        184,
+        80,
+        67
+      ]
+    },
+    {
+      "sample_id": "068",
+      "method": "edge_9x5",
+      "candidate_count": 4,
+      "best_proposal_iou": 0.4829,
+      "best_bbox": [
+        128,
+        169,
+        134,
+        81
+      ],
+      "reference_bbox": [
+        145,
+        184,
+        80,
+        67
+      ]
+    },
+    {
+      "sample_id": "068",
+      "method": "edge_17x3",
+      "candidate_count": 6,
+      "best_proposal_iou": 0.2858,
+      "best_bbox": [
+        95,
+        162,
+        209,
+        88
+      ],
+      "reference_bbox": [
+        145,
+        184,
+        80,
+        67
+      ]
+    },
+    {
+      "sample_id": "068",
+      "method": "edge_17x11",
+      "candidate_count": 5,
+      "best_proposal_iou": 0.0,
+      "best_bbox": [
+        423,
+        137,
+        21,
+        17
+      ],
+      "reference_bbox": [
+        145,
+        184,
+        80,
+        67
+      ]
+    },
+    {
+      "sample_id": "068",
+      "method": "edge_25x7",
+      "candidate_count": 9,
+      "best_proposal_iou": 0.075,
+      "best_bbox": [
+        147,
+        169,
+        112,
+        22
+      ],
+      "reference_bbox": [
+        145,
+        184,
+        80,
+        67
+      ]
+    },
+    {
+      "sample_id": "068",
+      "method": "bright_5x5",
+      "candidate_count": 1,
+      "best_proposal_iou": 0.9033,
+      "best_bbox": [
+        146,
+        184,
+        84,
+        65
+      ],
+      "reference_bbox": [
+        145,
+        184,
+        80,
+        67
+      ]
+    },
+    {
+      "sample_id": "068",
+      "method": "combined_17x7",
+      "candidate_count": 7,
+      "best_proposal_iou": 0.9033,
+      "best_bbox": [
+        146,
+        184,
+        84,
+        65
+      ],
+      "reference_bbox": [
+        145,
+        184,
+        80,
+        67
+      ]
+    }
+  ],
+  "summary": {
+    "edge_17x7": {
+      "illustrative_images": 8,
+      "images_with_proposal_iou_ge_0.5": 0,
+      "images_with_proposal_iou_ge_0.7": 0,
+      "mean_candidate_count": 6.62
+    },
+    "edge_5x5": {
+      "illustrative_images": 8,
+      "images_with_proposal_iou_ge_0.5": 2,
+      "images_with_proposal_iou_ge_0.7": 0,
+      "mean_candidate_count": 2.12
+    },
+    "edge_9x3": {
+      "illustrative_images": 8,
+      "images_with_proposal_iou_ge_0.5": 2,
+      "images_with_proposal_iou_ge_0.7": 0,
+      "mean_candidate_count": 5.0
+    },
+    "edge_9x5": {
+      "illustrative_images": 8,
+      "images_with_proposal_iou_ge_0.5": 2,
+      "images_with_proposal_iou_ge_0.7": 0,
+      "mean_candidate_count": 4.25
+    },
+    "edge_17x3": {
+      "illustrative_images": 8,
+      "images_with_proposal_iou_ge_0.5": 1,
+      "images_with_proposal_iou_ge_0.7": 0,
+      "mean_candidate_count": 7.12
+    },
+    "edge_17x11": {
+      "illustrative_images": 8,
+      "images_with_proposal_iou_ge_0.5": 0,
+      "images_with_proposal_iou_ge_0.7": 0,
+      "mean_candidate_count": 6.38
+    },
+    "edge_25x7": {
+      "illustrative_images": 8,
+      "images_with_proposal_iou_ge_0.5": 0,
+      "images_with_proposal_iou_ge_0.7": 0,
+      "mean_candidate_count": 6.38
+    },
+    "bright_5x5": {
+      "illustrative_images": 8,
+      "images_with_proposal_iou_ge_0.5": 6,
+      "images_with_proposal_iou_ge_0.7": 6,
+      "mean_candidate_count": 2.62
+    },
+    "combined_17x7": {
+      "illustrative_images": 8,
+      "images_with_proposal_iou_ge_0.5": 6,
+      "images_with_proposal_iou_ge_0.7": 6,
+      "mean_candidate_count": 9.25
+    }
+  }
+}

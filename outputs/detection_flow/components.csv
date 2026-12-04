@@ -1,0 +1,14 @@
+id,x,y,width,height,area_pixels,accepted,rejection_reasons
+1,0,0,75,59,1168,False,"['height', 'width', 'height/width']"
+2,11,2,4,1,4,False,"['height', 'area', 'height/width']"
+3,22,2,2,1,2,False,"['height', 'area', 'height/width']"
+4,65,4,1,1,1,False,"['height', 'width', 'area']"
+5,12,6,9,21,105,True,[]
+6,55,7,6,22,61,True,[]
+7,36,17,4,2,6,False,"['height', 'area', 'height/width']"
+8,5,31,9,21,115,True,[]
+9,18,31,9,21,77,True,[]
+10,31,32,8,21,74,True,[]
+11,47,32,9,21,79,True,[]
+12,60,33,9,20,101,True,[]
+13,42,50,2,3,4,False,"['height', 'area']"

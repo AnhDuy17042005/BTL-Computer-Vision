@@ -1,0 +1,66 @@
+[
+  {
+    "sample_id": "0003_07398_b",
+    "line_regions": [
+      [
+        0,
+        75
+      ],
+      [
+        75,
+        153
+      ]
+    ],
+    "counts_by_line": [
+      4,
+      5
+    ],
+    "normalized_shape_hw": [
+      48,
+      32
+    ],
+    "character_count": 9,
+    "debug_images": [
+      "plate_gray",
+      "plate_blurred",
+      "plate_binary",
+      "plate_border_cleaned",
+      "line_0",
+      "line_1",
+      "segmented_plate",
+      "normalized_characters"
+    ]
+  },
+  {
+    "sample_id": "040",
+    "line_regions": [
+      [
+        0,
+        106
+      ],
+      [
+        106,
+        192
+      ]
+    ],
+    "counts_by_line": [
+      4,
+      5
+    ],
+    "normalized_shape_hw": [
+      48,
+      32
+    ],
+    "character_count": 9,
+    "debug_images": [
+      "plate_gray",
+      "plate_blurred",
+      "plate_binary",
+      "plate_border_cleaned",
+      "line_0",
+      "line_1",
+      "segmented_plate",
+      "normalized_characters"
+    ]
+  }
+]

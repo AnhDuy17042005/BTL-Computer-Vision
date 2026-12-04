@@ -1,0 +1,212 @@
+{
+  "scope": "Visual comparison, two real detector candidates plus one controlled rotation; no OCR accuracy claim",
+  "opencv_version": "5.0.0",
+  "detector_sha256": "ad6281fdb338511bb08a5fb8b9daa456c18b279477eeff31cde5e32cdfb00002",
+  "records": [
+    {
+      "sample": "0003_07398_b",
+      "bbox": [
+        206,
+        199,
+        75,
+        59
+      ],
+      "crop_size_wh": [
+        75,
+        59
+      ],
+      "rectified_size_wh": [
+        200,
+        153
+      ],
+      "estimated_top_edge_angle_degrees": 2.161,
+      "raw_boxpoints_roles": [
+        "BR",
+        "BL",
+        "TL",
+        "TR"
+      ],
+      "ordered_roles": [
+        "TL",
+        "TR",
+        "BR",
+        "BL"
+      ],
+      "input_corners": [
+        [
+          278.5595397949219,
+          258.17205810546875
+        ],
+        [
+          204.32565307617188,
+          255.3708038330078
+        ],
+        [
+          206.462158203125,
+          198.75331115722656
+        ],
+        [
+          280.6960754394531,
+          201.55458068847656
+        ]
+      ],
+      "ordered_corners": [
+        [
+          206.462158203125,
+          198.75331115722656
+        ],
+        [
+          280.6960754394531,
+          201.55458068847656
+        ],
+        [
+          278.5595397949219,
+          258.17205810546875
+        ],
+        [
+          204.32565307617188,
+          255.3708038330078
+        ]
+      ],
+      "corner_permutations_checked": 24,
+      "corner_permutation_failures": 0
+    },
+    {
+      "sample": "040",
+      "bbox": [
+        175,
+        72,
+        74,
+        71
+      ],
+      "crop_size_wh": [
+        74,
+        71
+      ],
+      "rectified_size_wh": [
+        200,
+        192
+      ],
+      "estimated_top_edge_angle_degrees": -5.711,
+      "raw_boxpoints_roles": [
+        "BL",
+        "TL",
+        "TR",
+        "BR"
+      ],
+      "ordered_roles": [
+        "TL",
+        "TR",
+        "BR",
+        "BL"
+      ],
+      "input_corners": [
+        [
+          179.38613891601562,
+          142.8613739013672
+        ],
+        [
+          172.65347290039062,
+          75.53465270996094
+        ],
+        [
+          242.95050048828125,
+          68.50494384765625
+        ],
+        [
+          249.68316650390625,
+          135.83168029785156
+        ]
+      ],
+      "ordered_corners": [
+        [
+          172.65347290039062,
+          75.53465270996094
+        ],
+        [
+          242.95050048828125,
+          68.50494384765625
+        ],
+        [
+          249.68316650390625,
+          135.83168029785156
+        ],
+        [
+          179.38613891601562,
+          142.8613739013672
+        ]
+      ],
+      "corner_permutations_checked": 24,
+      "corner_permutation_failures": 0
+    },
+    {
+      "sample": "Controlled rotation 15deg",
+      "bbox": [
+        23,
+        29,
+        88,
+        76
+      ],
+      "crop_size_wh": [
+        88,
+        76
+      ],
+      "rectified_size_wh": [
+        200,
+        157
+      ],
+      "estimated_top_edge_angle_degrees": -15.0,
+      "raw_boxpoints_roles": [
+        "BL",
+        "TL",
+        "TR",
+        "BR"
+      ],
+      "ordered_roles": [
+        "TL",
+        "TR",
+        "BR",
+        "BL"
+      ],
+      "input_corners": [
+        [
+          38.65413284301758,
+          104.73460388183594
+        ],
+        [
+          23.642627716064453,
+          48.710906982421875
+        ],
+        [
+          95.12113952636719,
+          29.558303833007812
+        ],
+        [
+          110.13264465332031,
+          85.58200073242188
+        ]
+      ],
+      "ordered_corners": [
+        [
+          23.642627716064453,
+          48.710906982421875
+        ],
+        [
+          95.12113952636719,
+          29.558303833007812
+        ],
+        [
+          110.13264465332031,
+          85.58200073242188
+        ],
+        [
+          38.65413284301758,
+          104.73460388183594
+        ]
+      ],
+      "corner_permutations_checked": 24,
+      "corner_permutation_failures": 0,
+      "controlled_case": "Known transformed crop boundary; detection not run on rotated image"
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "DETECT-PLATE.md": {
+    "old_lines": 135,
+    "new_lines": 145,
+    "words": 1003,
+    "figures": 6
+  },
+  "SEGMENT-CHARS.md": {
+    "old_lines": 130,
+    "new_lines": 130,
+    "words": 792,
+    "figures": 6
+  },
+  "HOG-SVM.md": {
+    "old_lines": 172,
+    "new_lines": 172,
+    "words": 1108,
+    "figures": 8
+  }
+}

@@ -1,0 +1,53 @@
+[
+  {
+    "crop_index": 1,
+    "raw_shape_hw": [
+      57,
+      25
+    ],
+    "resized_wh": [
+      19,
+      44
+    ],
+    "canvas_wh": [
+      32,
+      48
+    ],
+    "left": 6,
+    "top": 2
+  },
+  {
+    "crop_index": 4,
+    "raw_shape_hw": [
+      58,
+      17
+    ],
+    "resized_wh": [
+      13,
+      44
+    ],
+    "canvas_wh": [
+      32,
+      48
+    ],
+    "left": 9,
+    "top": 2
+  },
+  {
+    "crop_index": 5,
+    "raw_shape_hw": [
+      55,
+      22
+    ],
+    "resized_wh": [
+      18,
+      44
+    ],
+    "canvas_wh": [
+      32,
+      48
+    ],
+    "left": 7,
+    "top": 2
+  }
+]

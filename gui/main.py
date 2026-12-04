@@ -1,350 +1,452 @@
-"""
-    Giao diện chọn ảnh, nhận dạng biển số, xem từng bước và train SVM.
+"""Giao diện chọn model XML, nhận dạng biển số và xem ảnh trung gian.
+
+Chạy từ thư mục gốc project bằng: pixi run gui
 """
 
+import json
 import sys
 from pathlib import Path
 
 import cv2
-from PySide6.QtCore import Qt, QProcess
+from PySide6.QtCore import Qt
 from PySide6.QtGui import QImage, QPixmap
-from PySide6.QtWidgets import (QApplication, QFileDialog, QGridLayout, QHBoxLayout,
-                               QLabel, QMainWindow, QMessageBox, QPlainTextEdit,
-                               QPushButton, QScrollArea, QTabWidget, QVBoxLayout, QWidget)
+from PySide6.QtWidgets import (
+    QApplication,
+    QComboBox,
+    QFileDialog,
+    QGridLayout,
+    QHBoxLayout,
+    QLabel,
+    QMainWindow,
+    QMessageBox,
+    QPushButton,
+    QScrollArea,
+    QTabWidget,
+    QVBoxLayout,
+    QWidget,
+)
 
-ROOT = Path(getattr(sys, "_MEIPASS", Path(__file__).resolve().parents[1]))
-FROZEN = getattr(sys, "frozen", False)
-if str(ROOT) not in sys.path:
-    sys.path.insert(0, str(ROOT))
+from src.pipeline import PlatePipeline, read_image
 
-from src.ocr import SVMRecognizer
-from src.pipeline import PlatePipeline, read_image, save_result
+
+ROOT = Path(__file__).resolve().parents[1]
 
 STATUS_TEXT = {
-    "ok": "Đã nhận dạng thành công",
+    "ok": "Đã xử lý nhận dạng",
     "no_plate": "Chưa tìm được biển số",
     "no_characters": "Chưa tách được ký tự",
-    "no_model": "Chưa nạp model; hãy chọn model hoặc train SVM",
-    "invalid_text": "Chuỗi nhận dạng chưa đúng định dạng biển số",
 }
 
 
+def format_plate_text(characters):
+    """Trình bày theo dòng đã segment; chỉ thêm dấu, giữ nguyên ký tự OCR."""
+
+    lines = {}
+    for character in characters:
+        lines.setdefault(character["line"], []).append(character["label"])
+
+    texts = ["".join(lines[index]) for index in sorted(lines)]
+
+    if not texts:
+        return "—"
+
+    if len(texts[0]) > 2:
+        texts[0] = texts[0][:2] + "-" + texts[0][2:]
+
+    if len(texts) == 2 and len(texts[1]) == 5:
+        texts[1] = texts[1][:3] + "." + texts[1][3:]
+
+    return "\n".join(texts)
+
+
 class ImageLabel(QLabel):
-    """
-        Hiển thị ảnh OpenCV, giữ tỷ lệ khi thay đổi kích thước cửa sổ.
-    """
+    """Hiển thị ảnh OpenCV và co ảnh giữ nguyên tỷ lệ."""
 
     def __init__(self, text="Chưa có ảnh"):
-        """
-            Tạo vùng xem ảnh với hướng dẫn ban đầu.
-        """
         super().__init__(text)
+
         self.source = None
         self.setAlignment(Qt.AlignmentFlag.AlignCenter)
         self.setMinimumSize(280, 180)
-        self.setStyleSheet("background: #edf1f5; color: #334155; border: 1px solid #cbd5e1;")
+        self.setStyleSheet(
+            "background: #edf1f5; color: #334155; "
+            "border: 1px solid #cbd5e1;"
+        )
 
     def set_image(self, image):
-        """
-            Chuyển ảnh xám hoặc BGR thành QPixmap, sao chép để giữ bộ nhớ ảnh.
-        """
+        """Chuyển ảnh xám/BGR thành QPixmap có bộ nhớ ảnh riêng."""
+
         self.source = None
+
         if image is None:
             self.clear()
             self.setText("Chưa có ảnh")
             return
-        conversion = cv2.COLOR_GRAY2RGB if image.ndim == 2 else cv2.COLOR_BGR2RGB
+
+        conversion = (
+            cv2.COLOR_GRAY2RGB
+            if image.ndim == 2
+            else cv2.COLOR_BGR2RGB
+        )
+
         rgb = cv2.cvtColor(image, conversion)
         height, width = rgb.shape[:2]
-        qimage = QImage(rgb.data, width, height, rgb.strides[0], QImage.Format.Format_RGB888)
+
+        qimage = QImage(
+            rgb.data,
+            width,
+            height,
+            rgb.strides[0],
+            QImage.Format.Format_RGB888,
+        )
+
         self.source = QPixmap.fromImage(qimage.copy())
         self.update_image()
 
     def update_image(self):
-        """
-            Co ảnh vừa khung mà không kéo méo ảnh.
-        """
         if self.source is not None:
-            self.setPixmap(self.source.scaled(self.size(), Qt.AspectRatioMode.KeepAspectRatio,
-                                               Qt.TransformationMode.SmoothTransformation))
+            self.setPixmap(
+                self.source.scaled(
+                    self.size(),
+                    Qt.AspectRatioMode.KeepAspectRatio,
+                    Qt.TransformationMode.SmoothTransformation,
+                )
+            )
 
     def resizeEvent(self, event):
-        """
-            Cập nhật ảnh khi vùng hiển thị được thay đổi kích thước.
-        """
         super().resizeEvent(event)
         self.update_image()
 
 
 class MainWindow(QMainWindow):
-    """
-        Quản lý ảnh đang mở, model OCR, kết quả và tiến trình train.
-    """
+    """Quản lý ảnh nguồn, pipeline đã nạp và kết quả nhận dạng."""
 
     def __init__(self):
-        """
-            Tạo giao diện và tự nạp model mặc định nếu file đã tồn tại.
-        """
         super().__init__()
+
+        self.pipeline = None
         self.image = None
         self.image_path = None
         self.result = None
-        self.recognizer = None
-        self.train_process = None
-        self.setWindowTitle("Nhận dạng biển số xe")
-        self.resize(1200, 900)
+
+        self.setWindowTitle("Nhận dạng biển số — HOG + SVM")
+        self.resize(1200, 850)
         self.setMinimumSize(900, 650)
+
         self.build_ui()
-        model_path = ROOT/"models/ocr_svm.xml"
-        if model_path.is_file():
-            self.load_model(model_path)
-        self.statusBar().showMessage("Chọn ảnh để bắt đầu nhận dạng")
+        self.clear_result()
 
     def build_ui(self):
-        """
-            Tạo thanh nút thao tác và ba tab kết quả, ảnh trung gian, train.
-        """
+        """Tạo thanh thao tác, tab kết quả và tab ảnh trung gian."""
+
         container = QWidget()
         layout = QVBoxLayout(container)
         toolbar = QHBoxLayout()
-        actions = [("Chọn ảnh", self.choose_image), ("Chọn model", self.choose_model),
-                   ("Nhận dạng", self.run_recognition), ("Lưu kết quả", self.export_result),
-                   ("Train SVM", self.start_training)]
+
         self.buttons = {}
+
+        actions = [
+            ("Chọn model", self.choose_model),
+            ("Chọn ảnh", self.choose_image),
+            ("Nhận dạng", self.run_recognition),
+            ("Lưu kết quả", self.export_result),
+        ]
+
         for title, handler in actions:
             button = QPushButton(title)
             button.clicked.connect(handler)
             toolbar.addWidget(button)
             self.buttons[title] = button
-        layout.addLayout(toolbar)
-        self.model_label = QLabel("Chưa có model. Chọn model đã train hoặc bấm Train SVM.")
-        self.model_label.setWordWrap(True)
-        layout.addWidget(self.model_label)
-        self.tabs = QTabWidget()
-        self.build_result_tab()
-        self.steps_scroll = QScrollArea()
-        self.steps_scroll.setWidgetResizable(True)
-        self.tabs.addTab(self.steps_scroll, "Ảnh trung gian")
-        self.show_steps()
-        self.training_log = QPlainTextEdit()
-        self.training_log.setReadOnly(True)
-        self.training_log.setPlainText("Bấm Train SVM để học từ bộ ký tự đã duyệt trong data/.\n"
-                                       "Model được lưu tại models/ocr_svm.xml và tự nạp khi train xong.")
-        self.tabs.addTab(self.training_log, "Train SVM")
-        if FROZEN:
-            self.buttons["Train SVM"].setEnabled(False)
-            self.training_log.setPlainText("Bản đóng gói dùng model đã train. "
-                                           "Để train lại, chạy `pixi run train` trong thư mục project.")
-        layout.addWidget(self.tabs)
-        self.setCentralWidget(container)
-        self.buttons["Nhận dạng"].setEnabled(False)
-        self.buttons["Lưu kết quả"].setEnabled(False)
 
-    def build_result_tab(self):
-        """
-            Tạo vùng ảnh đầu vào, ảnh biển cắt được và thông tin nhận dạng.
-        """
-        tab = QWidget()
-        layout = QVBoxLayout(tab)
+        toolbar.addWidget(QLabel("Biển số:"))
+
+        self.line_count_box = QComboBox()
+        self.line_count_box.addItem("1 dòng", 1)
+        self.line_count_box.addItem("2 dòng", 2)
+        self.line_count_box.setCurrentIndex(1)
+
+        toolbar.addWidget(self.line_count_box)
+        layout.addLayout(toolbar)
+
+        self.model_label = QLabel("Chưa chọn model XML")
         self.file_label = QLabel("Chưa chọn ảnh")
-        self.file_label.setWordWrap(True)
-        layout.addWidget(self.file_label)
+
+        for label in (self.model_label, self.file_label):
+            label.setWordWrap(True)
+            label.setTextFormat(Qt.TextFormat.PlainText)
+            layout.addWidget(label)
+
+        self.tabs = QTabWidget()
+        result_tab = QWidget()
+        result_layout = QVBoxLayout(result_tab)
         images = QHBoxLayout()
-        self.original_label = ImageLabel("Chọn ảnh xe bằng nút Chọn ảnh")
-        self.plate_label = ImageLabel("Ảnh biển số sẽ xuất hiện sau khi nhận dạng")
+
+        self.original_label = ImageLabel("Ảnh xe")
+        self.plate_label = ImageLabel("Ảnh biển số")
+
         images.addWidget(self.original_label, 2)
         images.addWidget(self.plate_label, 1)
-        layout.addLayout(images, 1)
+        result_layout.addLayout(images, 1)
+
         self.plate_text = QLabel("Biển số: —")
-        self.plate_text.setStyleSheet("font-size: 28px; font-weight: bold;")
-        self.details_label = QLabel("Chọn ảnh rồi bấm Nhận dạng.")
+        self.plate_text.setTextFormat(Qt.TextFormat.PlainText)
+        self.plate_text.setStyleSheet(
+            "font-size: 30px; font-weight: bold;"
+        )
+
+        self.details_label = QLabel()
         self.details_label.setWordWrap(True)
-        self.details_label.setTextFormat(Qt.TextFormat.PlainText)
-        layout.addWidget(self.plate_text)
-        layout.addWidget(self.details_label)
-        self.tabs.addTab(tab, "Kết quả")
 
-    def choose_image(self):
-        """
-            Mở hộp thoại chọn ảnh và báo lỗi nếu file không đọc được.
-        """
-        folder = Path.home() if FROZEN else ROOT/"data/images"
-        path, _ = QFileDialog.getOpenFileName(self, "Chọn ảnh", str(folder),
-                                              "Ảnh (*.jpg *.jpeg *.png *.bmp)")
-        if path:
-            try:
-                self.load_image(path)
-            except (OSError, ValueError, cv2.error) as exc:
-                QMessageBox.warning(self, "Không mở được ảnh", str(exc))
+        result_layout.addWidget(self.plate_text)
+        result_layout.addWidget(self.details_label)
+        self.tabs.addTab(result_tab, "Kết quả")
 
-    def load_image(self, path):
-        """
-            Nạp ảnh mới và xóa kết quả cũ để tránh hiển thị nhầm biển số.
-        """
-        image = read_image(path)
-        self.image, self.image_path, self.result = image, Path(path), None
-        self.file_label.setText(f"Ảnh: {self.image_path.name}")
-        self.original_label.set_image(image)
+        self.steps_scroll = QScrollArea()
+        self.steps_scroll.setWidgetResizable(True)
+        self.tabs.addTab(self.steps_scroll, "Các bước xử lý")
+
+        layout.addWidget(self.tabs)
+        self.setCentralWidget(container)
+
+        self.line_count_box.currentIndexChanged.connect(
+            lambda _: self.clear_result()
+        )
+
+    def update_buttons(self):
+        """Chỉ bật nhận dạng khi đã có cả ảnh và model."""
+
+        ready = self.image is not None and self.pipeline is not None
+        self.buttons["Nhận dạng"].setEnabled(ready)
+        self.buttons["Lưu kết quả"].setEnabled(
+            self.result is not None
+        )
+
+    def clear_result(self):
+        """Xóa kết quả cũ khi ảnh, model hoặc số dòng thay đổi."""
+
+        self.result = None
+        self.original_label.set_image(self.image)
         self.plate_label.set_image(None)
         self.plate_text.setText("Biển số: —")
-        self.details_label.setText("Bấm Nhận dạng để xử lý ảnh.")
+        self.details_label.setText(
+            "Chọn model, ảnh và số dòng rồi bấm Nhận dạng."
+        )
+
+        self.statusBar().clearMessage()
         self.show_steps()
-        self.buttons["Nhận dạng"].setEnabled(True)
-        self.buttons["Lưu kết quả"].setEnabled(False)
-        self.tabs.setCurrentIndex(0)
+        self.update_buttons()
 
     def choose_model(self):
-        """
-            Chọn model XML có file metadata .xml.json nằm cạnh model.
-        """
-        path, _ = QFileDialog.getOpenFileName(self, "Chọn model", str(ROOT/"models"), "SVM (*.xml)")
+        path, _ = QFileDialog.getOpenFileName(
+            self,
+            "Chọn model",
+            str(ROOT / "models"),
+            "SVM (*.xml)",
+        )
+
         if path:
             self.load_model(path)
 
     def load_model(self, path):
-        """
-            Nạp model OCR; nếu lỗi thì giữ model đang dùng và hiển thị lý do.
-        """
+        """Nạp pipeline mới; chỉ thay model đang dùng khi nạp thành công."""
+
+        # ---------------------------------------------------------------------
         try:
-            recognizer = SVMRecognizer.load(path)
+            pipeline = PlatePipeline(
+                path,
+                line_count=self.line_count_box.currentData(),
+            )
+        except (OSError, ValueError, RuntimeError, cv2.error) as exc:
+            QMessageBox.warning(
+                self, "Không nạp được model", str(exc)
+            )
+            return
+        # ---------------------------------------------------------------------
+
+        self.pipeline = pipeline
+        classes = pipeline.metadata.get("trained_characters", [])
+
+        self.model_label.setText(
+            f"Model: {pipeline.model_path.name} | "
+            f"{len(classes)} lớp ký tự"
+        )
+
+        self.clear_result()
+
+    def choose_image(self):
+        path, _ = QFileDialog.getOpenFileName(
+            self,
+            "Chọn ảnh",
+            str(ROOT / "data/images"),
+            "Ảnh (*.jpg *.jpeg *.png *.bmp)",
+        )
+
+        if path:
+            self.load_image(path)
+
+    def load_image(self, path):
+        # ---------------------------------------------------------------------
+        try:
+            image = read_image(path)
         except (OSError, ValueError, cv2.error) as exc:
-            self.model_label.setText(f"Không nạp được model: {exc}. Model đang dùng được giữ nguyên.")
-            return False
-        self.recognizer = recognizer
-        self.model_label.setText(f"Model: {path} — {len(recognizer.metadata['classes'])} lớp ký tự")
-        return True
+            QMessageBox.warning(
+                self, "Không đọc được ảnh", str(exc)
+            )
+            return
+        # ---------------------------------------------------------------------
+
+        self.image = image
+        self.image_path = Path(path)
+        self.file_label.setText(f"Ảnh: {self.image_path.name}")
+
+        self.clear_result()
+        self.tabs.setCurrentIndex(0)
 
     def run_recognition(self):
-        """
-            Chạy pipeline cho ảnh đang mở và cập nhật kết quả lên giao diện.
-        """
-        if self.image is None:
+        # ---------------------------------------------------------------------
+        if self.pipeline is None or self.image is None:
             return
+        # ---------------------------------------------------------------------
+
+        self.clear_result()
+        self.pipeline.line_count = self.line_count_box.currentData()
+
+        # ---------------------------------------------------------------------
         try:
-            result = PlatePipeline(self.recognizer).process(self.image)
+            result = self.pipeline.process(self.image)
         except (OSError, ValueError, RuntimeError, cv2.error) as exc:
-            QMessageBox.warning(self, "Không xử lý được ảnh", str(exc))
+            QMessageBox.warning(
+                self, "Không xử lý được ảnh", str(exc)
+            )
             return
-        
+        # ---------------------------------------------------------------------
+
         self.result = result
-        self.original_label.set_image(result.debug.get("detection", self.image))
-        self.plate_label.set_image(result.detection.plate)
-        text = result.recognition.text if result.recognition else "—"
-        self.plate_text.setText(f"Biển số: {text}")
-        self.details_label.setText(f"{STATUS_TEXT[result.status]}\n"
-                                   f"Ký tự: {len(result.segmentation.characters)} | "
-                                   f"Thời gian: {result.elapsed_ms:.1f} ms | Bbox: {result.detection.bbox}")
+        self.original_label.set_image(
+            result["debug"].get("detection", self.image)
+        )
+        self.plate_label.set_image(result["plate"])
+
+        text = format_plate_text(result["characters"])
+        self.plate_text.setText(f"Biển số:\n{text}")
+        self.details_label.setText(
+            f"{STATUS_TEXT[result['status']]}\n"
+            f"Ký tự: {len(result['characters'])} | "
+            f"Thời gian: {result['elapsed_ms']:.2f} ms | "
+            f"Bbox: {result['bbox']}"
+        )
+
         self.show_steps()
-        self.buttons["Lưu kết quả"].setEnabled(True)
+        self.update_buttons()
         self.tabs.setCurrentIndex(0)
 
     def show_steps(self):
-        """
-            Hiển thị ảnh trung gian và từng ký tự; giải phóng vùng xem cũ.
-        """
+        """Hiển thị debug và các crop ký tự trong lưới ba cột."""
+
         old = self.steps_scroll.takeWidget()
         if old is not None:
             old.deleteLater()
+
         container = QWidget()
         layout = QGridLayout(container)
-        images = dict(self.result.debug) if self.result is not None else {}
+        images = {}
+
         if self.result is not None:
-            images.update({f"Ký tự {index+1}": char.image
-                           for index, char in enumerate(self.result.segmentation.characters)})
-        for index, (name, image) in enumerate(images.items()):
+            images.update(self.result["debug"])
+
+            for index, character in enumerate(
+                self.result["characters"]
+            ):
+                name = f"Ký tự {index + 1}: {character['label']}"
+                images[name] = character["image"]
+
+        items = [
+            (name, image)
+            for name, image in images.items()
+            if image is not None
+        ]
+
+        for index, (name, image) in enumerate(items):
             tile = QWidget()
             tile_layout = QVBoxLayout(tile)
             tile_layout.addWidget(QLabel(name))
+
             preview = ImageLabel()
             preview.set_image(image)
             tile_layout.addWidget(preview)
-            layout.addWidget(tile, index//3, index%3)
-        if not images:
-            layout.addWidget(QLabel("Chạy nhận dạng để xem các bước xử lý ảnh."), 0, 0)
+
+            layout.addWidget(tile, index // 3, index % 3)
+
+        if not items:
+            layout.addWidget(
+                QLabel("Chạy nhận dạng để xem các bước xử lý."),
+                0,
+                0,
+            )
+
         self.steps_scroll.setWidget(container)
 
     def export_result(self):
-        """
-            Lưu JSON, CSV và ảnh xử lý vào thư mục theo tên ảnh đầu vào.
-        """
+        """Lưu thông tin JSON, ảnh detection và ảnh biển đã hiệu chỉnh."""
+
+        # ---------------------------------------------------------------------
         if self.result is None:
             return
-        directory = QFileDialog.getExistingDirectory(self, "Chọn thư mục lưu", str(Path.home()))
-        if directory:
-            try:
-                destination = Path(directory)/f"{self.image_path.stem}_result"
-                save_result(self.result, destination)
-                self.statusBar().showMessage(f"Đã lưu: {destination}")
-            except (OSError, ValueError, cv2.error) as exc:
-                QMessageBox.warning(self, "Không lưu được kết quả", str(exc))
+        # ---------------------------------------------------------------------
 
-    def start_training(self):
-        """
-            Chạy lệnh train trong tiến trình riêng để giao diện vẫn phản hồi.
-        """
-        if FROZEN or self.train_process is not None:
+        directory = QFileDialog.getExistingDirectory(
+            self, "Chọn thư mục lưu", str(ROOT)
+        )
+
+        if not directory:
             return
-        self.train_process = QProcess(self)
-        self.train_process.setWorkingDirectory(str(ROOT))
-        self.train_process.setProcessChannelMode(QProcess.ProcessChannelMode.MergedChannels)
-        self.train_process.readyReadStandardOutput.connect(self.read_training_output)
-        self.train_process.finished.connect(self.finish_training)
-        self.train_process.errorOccurred.connect(self.training_error)
-        self.buttons["Train SVM"].setEnabled(False)
-        self.training_log.appendPlainText("\nĐang train SVM từ các crop đã duyệt...")
-        self.tabs.setCurrentIndex(2)
-        self.train_process.start(sys.executable, ["-u", "-m", "src", "train", "data"])
 
-    def read_training_output(self):
-        """
-            Đưa log của tiến trình train vào tab Train SVM.
-        """
-        if self.train_process is not None:
-            output = bytes(self.train_process.readAllStandardOutput()).decode("utf-8", errors="replace")
-            self.training_log.appendPlainText(output.rstrip())
+        destination = (
+            Path(directory) / f"{self.image_path.stem}_result"
+        )
 
-    def training_error(self, error):
-        """
-            Bật lại nút khi tiến trình train không khởi động được.
-        """
-        if error == QProcess.ProcessError.FailedToStart:
-            self.training_log.appendPlainText("Không khởi động được tiến trình train.")
-            self.finish_training(1, QProcess.ExitStatus.CrashExit)
+        summary = {
+            "image": str(self.image_path),
+            "model": str(self.pipeline.model_path),
+            "line_count": self.line_count_box.currentData(),
+            "status": self.result["status"],
+            "text": self.result["text"],
+            "display_text": format_plate_text(self.result["characters"]),
+            "bbox": self.result["bbox"],
+            "class_ids": self.result["class_ids"],
+            "elapsed_ms": self.result["elapsed_ms"],
+        }
 
-    def finish_training(self, code, status):
-        """
-            Giải phóng tiến trình, bật lại nút và nạp model sau khi train thành công.
-        """
-        self.read_training_output()
-        success = code == 0 and status == QProcess.ExitStatus.NormalExit
-        self.training_log.appendPlainText("Train hoàn tất." if success else f"Train thất bại, mã lỗi {code}.")
-        if success:
-            self.load_model(ROOT/"models/ocr_svm.xml")
-        if self.train_process is not None:
-            self.train_process.deleteLater()
-            self.train_process = None
-        self.buttons["Train SVM"].setEnabled(True)
+        # ---------------------------------------------------------------------
+        try:
+            destination.mkdir(parents=True, exist_ok=True)
+            (destination / "result.json").write_text(
+                json.dumps(summary, ensure_ascii=False, indent=2),
+                encoding="utf-8",
+            )
 
-    def closeEvent(self, event):
-        """
-            Chờ train hoàn tất trước khi đóng để không ngắt lúc đang ghi model.
-        """
-        if self.train_process is not None:
-            self.statusBar().showMessage("Vui lòng chờ train hoàn tất trước khi đóng cửa sổ.")
-            event.ignore()
-        else:
-            event.accept()
+            preview = self.result["debug"].get(
+                "detection", self.image
+            )
+            cv2.imwrite(str(destination / "detection.png"), preview)
+
+            plate_path = destination / "plate.png"
+            if self.result["plate"] is not None:
+                cv2.imwrite(str(plate_path), self.result["plate"])
+            else:
+                # Không giữ ảnh biển của lần xuất cũ khi lần này không có biển.
+                plate_path.unlink(missing_ok=True)
+        except (OSError, ValueError, cv2.error) as exc:
+            QMessageBox.warning(
+                self, "Không lưu được kết quả", str(exc)
+            )
+            return
+        # ---------------------------------------------------------------------
+
+        self.statusBar().showMessage(f"Đã lưu: {destination}")
 
 
 def main():
-    """
-        Tạo ứng dụng Qt và hiển thị cửa sổ nhận dạng biển số.
-    """
-    if len(sys.argv) == 3 and sys.argv[1] == "--check-image":
-        model = SVMRecognizer.load(ROOT/"models/ocr_svm.xml")
-        result = PlatePipeline(model).process(read_image(sys.argv[2]))
-        print(result.recognition.text if result.recognition else result.status)
-        return 0 if result.status == "ok" else 1
     app = QApplication(sys.argv)
     window = MainWindow()
     window.show()
